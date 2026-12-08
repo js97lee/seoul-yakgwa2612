@@ -135,3 +135,7 @@ https://jongno-yakgwa.netlify.app/
 
 타이틀 삽화
 광화문과 남산서울타워를 표현한 이 페이지용 생성형 일러스트레이션입니다.
+
+음악 썸네일의 꽃약과
+종로약과 제품 이미지(original.png)를 사용했습니다. 다섯 배경은 이 페이지에서 그라데이션과 노이즈로 구성했습니다.
+https://jongno-yakgwa.netlify.app/original.png

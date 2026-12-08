@@ -3,56 +3,46 @@ const tracks = [
     "slug": "namsan",
     "name": "남산, 가야금 한 줄",
     "en": "NAMSAN",
-    "alt": "서울 야경을 내려다보는 케이블카 속 소울프렌즈",
     "record": "가야금 〈아리랑 01〉",
     "duration": 9.6,
     "peaks": [ 79, 37, 48, 47, 37, 34, 58, 46, 32, 34, 24, 52, 43, 42, 38, 34, 31, 44, 42, 100, 81, 63, 54, 50, 42, 71, 41, 31, 29, 45, 48, 53, 57, 43, 43, 41, 49, 70, 88, 52, 38, 33, 64, 42, 55, 38, 82, 56, 44, 52, 54, 56, 48, 44, 43, 40, 60, 57, 45, 43, 40, 38, 60, 59, 44, 39, 35, 68, 42, 45, 43, 40, 34, 54, 51, 29
-    ],
-    "image": "media/namsan.webp"
+    ]
   },
   {
     "slug": "market",
     "name": "장터, 장구의 장단",
     "en": "WINTER MARKET",
-    "alt": "겨울 장터의 약과 가게 앞에 선 소울프렌즈",
     "record": "사물장구 〈굿거리 - 유형 1〉",
     "duration": 9.0,
     "peaks": [ 99, 56, 45, 100, 54, 41, 33, 25, 28, 58, 52, 47, 63, 33, 26, 25, 22, 65, 91, 53, 40, 32, 24, 85, 83, 52, 40, 32, 26, 90, 72, 49, 38, 31, 26, 92, 65, 49, 95, 63, 48, 38, 30, 26, 42, 54, 52, 63, 48, 30, 27, 24, 24, 91, 69, 90, 47, 36, 50, 62, 43, 48, 71, 50, 38, 78, 85, 68, 67, 47, 33, 25, 20, 16, 14, 12
-    ],
-    "image": "media/market.webp"
+    ]
   },
   {
     "slug": "gate",
     "name": "광화문, 징의 여운",
     "en": "GWANGHWAMUN",
-    "alt": "빛으로 물든 광화문과 문 앞에 이어지는 돌다리",
     "record": "징바라 〈풍류〉",
     "duration": 11.2,
     "peaks": [ 100, 97, 89, 84, 78, 73, 70, 67, 64, 62, 60, 57, 56, 54, 53, 52, 52, 51, 50, 50, 50, 51, 50, 50, 49, 48, 47, 47, 46, 46, 47, 46, 46, 46, 46, 46, 46, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 46, 46, 45, 44, 44, 42, 42, 40, 40, 39, 38, 38, 37, 36, 35, 35, 34, 33, 32, 32, 31, 30, 30, 29, 28, 28, 26, 21, 16
-    ],
-    "image": "media/gate.webp"
+    ]
   },
   {
     "slug": "bukchon",
     "name": "북촌, 대금의 숨결",
     "en": "BUKCHON",
-    "alt": "북촌한옥마을",
     "record": "대금 〈세령산 010〉",
     "duration": 11.11,
     "peaks": [ 95, 100, 96, 94, 94, 95, 95, 96, 96, 96, 97, 95, 94, 94, 93, 97, 97, 98, 64, 57, 15, 15, 13, 74, 81, 77, 92, 95, 83, 93, 72, 65, 52, 66, 32, 67, 72, 75, 79, 83, 84, 84, 83, 84, 82, 77, 79, 73, 72, 74, 82, 85, 76, 69, 23, 16, 13, 60, 82, 70, 72, 76, 81, 84, 74, 65, 53, 67, 73, 60, 82, 80, 71, 60, 57, 30
-    ],
-    "image": "media/landmarks/bukchon.webp"
+    ]
   },
   {
     "slug": "seouldal",
     "name": "서울달, 해금의 가락",
     "en": "SEOULDAL",
-    "alt": "여의도 서울달",
     "record": "해금 〈한강수타령 001〉",
     "duration": 10.65,
     "peaks": [ 67, 98, 100, 83, 78, 70, 58, 52, 58, 68, 72, 59, 59, 68, 84, 94, 94, 83, 71, 79, 69, 56, 58, 53, 75, 83, 78, 55, 33, 32, 54, 38, 35, 38, 30, 22, 23, 54, 62, 57, 45, 57, 65, 58, 50, 37, 73, 78, 77, 39, 37, 57, 49, 39, 46, 79, 83, 90, 48, 51, 69, 77, 68, 58, 45, 45, 48, 49, 54, 61, 73, 61, 37, 22, 15, 12
-    ],
-    "image": "media/landmarks/seouldal.webp"
+    ]
   }
 ];
 const audio = document.querySelector('#sound-player');
@@ -109,9 +99,7 @@ trackButtons.forEach((button, index) => button.addEventListener('click', () => {
   if (index === activeTrack) { toggleAudio(); return; }
   activeTrack = index;
   const track = tracks[index];
-  const picture = document.querySelector('#sound-image');
-  picture.src = track.image;
-  picture.alt = track.alt;
+  document.querySelector('.sound-stage').dataset.cover = track.slug;
   document.querySelector('#scene-en').textContent = track.en;
   document.querySelector('#scene-title').textContent = track.name;
   audio.src = 'media/' + track.slug + '.mp3';

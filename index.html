@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#fffcf7">
+  <meta name="theme-color" content="#291c16">
   <title>서울약과 — 서울을 한번 둘러보세요!</title>
   <meta name="description" content="서울 산책 영상과 꽃약과 패키지에 담긴 서울 5대 명소, 다섯 가지 국악 연주를 만나보세요.">
   <link rel="license" href="media/CREDITS.txt">
@@ -11,8 +11,8 @@
   <link rel="preload" href="media/walk-poster.webp" as="image" fetchpriority="high">
   <link rel="preload" href="media/busan-dandi-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/nanum-square-neo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=85ae2049866a">
-  <script defer src="app.js?v=8d31a11de6bc"></script>
+  <link rel="stylesheet" href="style.css?v=2aeba7d81074">
+  <script defer src="app.js?v=20c4ca53d700"></script>
   <script defer src="creator-reel.js?v=69f1fb15f049"></script>
 </head>
 <body>
@@ -28,6 +28,13 @@
     <symbol id="oven" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></g></symbol>
     <symbol id="drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-1.8 3.8-6 8-6 13a6 6 0 0 0 12 0c0-5-4.2-9.2-6-13Z"/><path d="M12 11v5"/></g></symbol>
     <symbol id="mortar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-16 0c1 10 13 10 14 0M13 9l6-7"/></g></symbol>
+  </svg>
+  <svg class="walk-mask-def" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="walk-panorama" clipPathUnits="objectBoundingBox">
+        <path d="M .016 .001 Q .008 0 .004 .012 Q 0 .022 0 .035 V .965 Q 0 .981 .005 .991 Q .009 1 .016 .999 Q .5 .889 .984 .999 Q .991 1 .995 .991 Q 1 .981 1 .965 V .035 Q 1 .019 .995 .009 Q .991 0 .984 .001 Q .5 .111 .016 .001 Z"/>
+      </clipPath>
+    </defs>
   </svg>
   <a class="skip" href="#main">본문으로 이동</a>
   <header class="header">
@@ -239,19 +246,20 @@
         <p class="eyebrow dark-label">XR LISTENING ROOM</p>
         <div class="section-heading"><h2 id="sound-title" data-reveal>서울을 듣는 다섯 장면</h2><p>XR 글래스로 풍경을 보며 한국의 소리를 듣는 체험을 제안합니다.<br class="wide"> 마음에 드는 장면을 골라 연주를 들어보세요.</p></div>
         <div class="sound-layout">
-          <div class="sound-stage">
-            <img id="sound-image" src="media/namsan.webp" alt="야경 위를 지나는 남산 케이블카">
-            <div class="stage-shadow"></div>
+          <div class="sound-stage" data-cover="namsan">
+            <div class="sound-cover cover-stage">
+              <img id="sound-image" src="media/sound-covers/yakgwa.webp" alt="가운데 놓인 꽃무늬 약과" width="640" height="660" loading="lazy">
+            </div>
             <div class="stage-caption"><span class="eyebrow" id="scene-en">NAMSAN</span><h3 id="scene-title">남산, 가야금 한 줄</h3>
               <div class="media-bar"><button id="audio-toggle" class="round-toggle" type="button" aria-label="남산, 가야금 한 줄 재생"><svg aria-hidden="true"><use href="#play"/></svg></button><div class="meter"><div class="waveform" aria-hidden="true"></div><input type="range" min="0" max="100" step=".1" value="0" id="seek" aria-label="소리 재생 위치"></div><span class="time" id="timer">0:00</span></div>
             </div>
           </div>
           <div class="track-column"><div class="track-list" aria-label="장면별 사운드 선택">
-            <button type="button" class="track selected" data-track="0" aria-pressed="true"><span class="track-copy"><strong>남산 케이블카</strong><span>가야금 〈아리랑 01〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
-            <button type="button" class="track" data-track="1" aria-pressed="false"><span class="track-copy"><strong>겨울 장터</strong><span>사물장구 〈굿거리 - 유형 1〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
-            <button type="button" class="track" data-track="2" aria-pressed="false"><span class="track-copy"><strong>광화문의 밤</strong><span>징바라 〈풍류〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
-            <button type="button" class="track" data-track="3" aria-pressed="false"><span class="track-copy"><strong>북촌한옥마을</strong><span>대금 〈세령산 010〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
-            <button type="button" class="track" data-track="4" aria-pressed="false"><span class="track-copy"><strong>여의도 서울달</strong><span>해금 〈한강수타령 001〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track selected" data-track="0" aria-pressed="true"><span class="sound-cover track-art" data-cover="namsan" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>남산 케이블카</strong><span>가야금 〈아리랑 01〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track" data-track="1" aria-pressed="false"><span class="sound-cover track-art" data-cover="market" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>겨울 장터</strong><span>사물장구 〈굿거리 - 유형 1〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track" data-track="2" aria-pressed="false"><span class="sound-cover track-art" data-cover="gate" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>광화문의 밤</strong><span>징바라 〈풍류〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track" data-track="3" aria-pressed="false"><span class="sound-cover track-art" data-cover="bukchon" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>북촌한옥마을</strong><span>대금 〈세령산 010〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track" data-track="4" aria-pressed="false"><span class="sound-cover track-art" data-cover="seouldal" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>여의도 서울달</strong><span>해금 〈한강수타령 001〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
           </div></div>
         </div>
         <audio id="sound-player" preload="metadata" src="media/namsan.mp3"></audio><p role="status" class="status" id="sound-status"></p>
