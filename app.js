@@ -4,6 +4,7 @@ const tracks = [
     "name": "남산, 가야금 한 줄",
     "en": "NAMSAN",
     "record": "가야금 〈아리랑 01〉",
+    "shortTitle": "가야금 · 아리랑",
     "duration": 9.6,
     "peaks": [ 79, 37, 48, 47, 37, 34, 58, 46, 32, 34, 24, 52, 43, 42, 38, 34, 31, 44, 42, 100, 81, 63, 54, 50, 42, 71, 41, 31, 29, 45, 48, 53, 57, 43, 43, 41, 49, 70, 88, 52, 38, 33, 64, 42, 55, 38, 82, 56, 44, 52, 54, 56, 48, 44, 43, 40, 60, 57, 45, 43, 40, 38, 60, 59, 44, 39, 35, 68, 42, 45, 43, 40, 34, 54, 51, 29
     ]
@@ -13,6 +14,7 @@ const tracks = [
     "name": "장터, 장구의 장단",
     "en": "WINTER MARKET",
     "record": "사물장구 〈굿거리 - 유형 1〉",
+    "shortTitle": "장구 · 굿거리",
     "duration": 9.0,
     "peaks": [ 99, 56, 45, 100, 54, 41, 33, 25, 28, 58, 52, 47, 63, 33, 26, 25, 22, 65, 91, 53, 40, 32, 24, 85, 83, 52, 40, 32, 26, 90, 72, 49, 38, 31, 26, 92, 65, 49, 95, 63, 48, 38, 30, 26, 42, 54, 52, 63, 48, 30, 27, 24, 24, 91, 69, 90, 47, 36, 50, 62, 43, 48, 71, 50, 38, 78, 85, 68, 67, 47, 33, 25, 20, 16, 14, 12
     ]
@@ -22,6 +24,7 @@ const tracks = [
     "name": "광화문, 징의 여운",
     "en": "GWANGHWAMUN",
     "record": "징바라 〈풍류〉",
+    "shortTitle": "징 · 풍류",
     "duration": 11.2,
     "peaks": [ 100, 97, 89, 84, 78, 73, 70, 67, 64, 62, 60, 57, 56, 54, 53, 52, 52, 51, 50, 50, 50, 51, 50, 50, 49, 48, 47, 47, 46, 46, 47, 46, 46, 46, 46, 46, 46, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 46, 46, 45, 44, 44, 42, 42, 40, 40, 39, 38, 38, 37, 36, 35, 35, 34, 33, 32, 32, 31, 30, 30, 29, 28, 28, 26, 21, 16
     ]
@@ -31,6 +34,7 @@ const tracks = [
     "name": "북촌, 대금의 숨결",
     "en": "BUKCHON",
     "record": "대금 〈세령산 010〉",
+    "shortTitle": "대금 · 세령산",
     "duration": 11.11,
     "peaks": [ 95, 100, 96, 94, 94, 95, 95, 96, 96, 96, 97, 95, 94, 94, 93, 97, 97, 98, 64, 57, 15, 15, 13, 74, 81, 77, 92, 95, 83, 93, 72, 65, 52, 66, 32, 67, 72, 75, 79, 83, 84, 84, 83, 84, 82, 77, 79, 73, 72, 74, 82, 85, 76, 69, 23, 16, 13, 60, 82, 70, 72, 76, 81, 84, 74, 65, 53, 67, 73, 60, 82, 80, 71, 60, 57, 30
     ]
@@ -40,6 +44,7 @@ const tracks = [
     "name": "서울달, 해금의 가락",
     "en": "SEOULDAL",
     "record": "해금 〈한강수타령 001〉",
+    "shortTitle": "해금 · 한강수타령",
     "duration": 10.65,
     "peaks": [ 67, 98, 100, 83, 78, 70, 58, 52, 58, 68, 72, 59, 59, 68, 84, 94, 94, 83, 71, 79, 69, 56, 58, 53, 75, 83, 78, 55, 33, 32, 54, 38, 35, 38, 30, 22, 23, 54, 62, 57, 45, 57, 65, 58, 50, 37, 73, 78, 77, 39, 37, 57, 49, 39, 46, 79, 83, 90, 48, 51, 69, 77, 68, 58, 45, 45, 48, 49, 54, 61, 73, 61, 37, 22, 15, 12
     ]
@@ -87,16 +92,19 @@ function updatePlayback() {
 }
 function playAudio() {
   soundStatus.textContent = '';
+  if (audio.error) audio.load();
   audio.play().catch(error => {
-    if (error.name !== 'AbortError') soundStatus.textContent = '소리를 재생할 수 없습니다. 재생 버튼을 다시 눌러 주세요.';
+    if (error.name === 'AbortError') return;
+    soundStatus.textContent = '소리를 재생할 수 없습니다. 재생 버튼을 다시 눌러 주세요.';
+    updateWalkRecommendation();
   });
 }
 function toggleAudio() {
   if (audio.paused || audio.ended) playAudio();
   else audio.pause();
 }
-trackButtons.forEach((button, index) => button.addEventListener('click', () => {
-  if (index === activeTrack) { toggleAudio(); return; }
+function selectTrack(index) {
+  if (index === activeTrack) return;
   activeTrack = index;
   const track = tracks[index];
   document.querySelector('.sound-stage').dataset.cover = track.slug;
@@ -106,8 +114,13 @@ trackButtons.forEach((button, index) => button.addEventListener('click', () => {
   drawWave();
   updateProgress();
   updatePlayback();
+}
+function toggleTrack(index) {
+  if (index === activeTrack) { toggleAudio(); return; }
+  selectTrack(index);
   playAudio();
-}));
+}
+trackButtons.forEach((button, index) => button.addEventListener('click', () => toggleTrack(index)));
 toggle.addEventListener('click', toggleAudio);
 seek.addEventListener('input', () => {
   if (Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(seek.value) / 100;
@@ -368,22 +381,53 @@ closingFilm.addEventListener('keydown', event => {
 const locationLabel = document.querySelector('#walk-location');
 const locationEnglish = document.querySelector('#walk-location-en');
 const walkStops = [
-  [0, '경복궁 경회루', 'Gyeonghoeru Pavilion'], [68/24, '서울 돌담길', 'Seoul’s Stone Wall Walk'],
-  [126/24, '홍대 거리', 'Hongdae Street'], [176/24, '서촌 한옥 골목', 'Seochon Hanok Alley'],
-  [230/24, '한강', 'Hangang River'], [296/24, '청계천', 'Cheonggyecheon Stream']
+  {start:0, place:'경복궁 경회루', en:'Gyeonghoeru Pavilion', context:'경회루에서 듣는 추천곡', track:'gate'},
+  {start:68/24, place:'서울 돌담길', en:'Seoul’s Stone Wall Walk', context:'돌담길에서 듣는 추천곡', track:'namsan'},
+  {start:126/24, place:'홍대 거리', en:'Hongdae Street', context:'홍대에서 듣는 추천곡', track:'market'},
+  {start:176/24, place:'서촌 한옥 골목', en:'Seochon Hanok Alley', context:'서촌에서 듣는 추천곡', track:'bukchon'},
+  {start:230/24, place:'한강', en:'Hangang River', context:'한강에서 듣는 추천곡', track:'seouldal'},
+  {start:296/24, place:'청계천', en:'Cheonggyecheon Stream', context:'청계천에서 듣는 추천곡', track:'namsan'}
 ];
+const walkHud = document.querySelector('.walk-hud');
+const walkListen = walkHud.querySelector('#walk-listen');
+const walkContext = walkHud.querySelector('.hud-context');
+const walkRecord = walkHud.querySelector('#walk-record');
+const listenText = walkListen.querySelector('span');
+const listenIcon = walkListen.querySelector('use');
+let currentStop = walkStops[0];
+let hudTrack = tracks.findIndex(track => track.slug === currentStop.track);
+
+function updateWalkRecommendation() {
+  const playing = !audio.paused && !audio.ended && !audio.error;
+  hudTrack = playing ? activeTrack : tracks.findIndex(track => track.slug === currentStop.track);
+  const track = tracks[hudTrack];
+  const retry = hudTrack === activeTrack && soundStatus.textContent !== '';
+  const action = playing ? '일시정지' : retry ? '다시 듣기' : '듣기';
+  walkContext.textContent = playing ? '지금 듣는 곡' : currentStop.context;
+  walkRecord.textContent = track.shortTitle;
+  listenText.textContent = action;
+  listenIcon.setAttribute('href', playing ? '#pause' : '#play');
+  walkListen.setAttribute('aria-label', track.record + ' ' + action);
+  walkHud.classList.toggle('is-playing', playing);
+}
 function updateLocation() {
   let stop = walkStops[0];
   for (const scene of walkStops) {
-    if (walkVideo.currentTime < scene[0]) break;
+    if (walkVideo.currentTime < scene.start) break;
     stop = scene;
   }
-  if (locationLabel.textContent === stop[1]) return;
-  locationLabel.textContent = stop[1];
-  locationEnglish.textContent = stop[2];
+  if (stop === currentStop) return;
+  currentStop = stop;
+  locationLabel.textContent = stop.place;
+  locationEnglish.textContent = stop.en;
+  updateWalkRecommendation();
 }
+walkListen.addEventListener('click', () => toggleTrack(hudTrack));
+walkHud.querySelector('.hud-library').addEventListener('click', () => selectTrack(hudTrack));
+for (const event of ['play','pause','ended','error']) audio.addEventListener(event, updateWalkRecommendation);
 walkVideo.addEventListener('timeupdate', updateLocation);
 walkVideo.addEventListener('seeked', updateLocation);
+updateWalkRecommendation();
 
 const titleObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {

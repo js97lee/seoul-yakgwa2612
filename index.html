@@ -11,8 +11,8 @@
   <link rel="preload" href="media/walk-poster.webp" as="image" fetchpriority="high">
   <link rel="preload" href="media/busan-dandi-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/nanum-square-neo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2aeba7d81074">
-  <script defer src="app.js?v=20c4ca53d700"></script>
+  <link rel="stylesheet" href="style.css?v=f778277b5324">
+  <script defer src="app.js?v=a79d1bb350aa"></script>
   <script defer src="creator-reel.js?v=69f1fb15f049"></script>
 </head>
 <body>
@@ -31,8 +31,14 @@
   </svg>
   <svg class="walk-mask-def" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <clipPath id="walk-panorama" clipPathUnits="objectBoundingBox">
-        <path d="M .016 .001 Q .008 0 .004 .012 Q 0 .022 0 .035 V .965 Q 0 .981 .005 .991 Q .009 1 .016 .999 Q .5 .889 .984 .999 Q .991 1 .995 .991 Q 1 .981 1 .965 V .035 Q 1 .019 .995 .009 Q .991 0 .984 .001 Q .5 .111 .016 .001 Z"/>
+      <clipPath id="walk-goggles" clipPathUnits="objectBoundingBox">
+        <path d="M .50 .056
+          C .34 .056 .18 .004 .087 .051 C .028 .081 .004 .176 .008 .345
+          C .010 .487 .019 .650 .043 .765 C .065 .873 .111 .942 .183 .960
+          C .273 .983 .357 .964 .415 .886 C .455 .832 .469 .704 .500 .704
+          C .531 .704 .545 .832 .585 .886 C .643 .964 .727 .983 .817 .960
+          C .889 .942 .935 .873 .957 .765 C .981 .650 .990 .487 .992 .345
+          C .996 .176 .972 .081 .913 .051 C .820 .004 .660 .056 .500 .056 Z"/>
       </clipPath>
     </defs>
   </svg>
@@ -55,106 +61,29 @@
         <img class="walk-art walk-art-right" src="media/seoul-tower-art.webp" alt="" width="260" height="155">
       </div>
       <div class="walk-frame">
-        <div class="walk-screen">
-          <video id="walk-video" src="media/walk.mp4" poster="media/walk-poster.webp" muted loop playsinline preload="metadata" aria-label="경회루에서 청계천까지, 여섯 장면으로 떠나는 서울 산책"></video>
-          <div class="walk-tint"></div>
-          <p class="walk-place"><span id="walk-location">경복궁 경회루</span><span id="walk-location-en" lang="en">Gyeonghoeru Pavilion</span></p>
-        </div>
-        <button class="walk-toggle motion-toggle" type="button" aria-label="서울 산책 영상 재생"><svg aria-hidden="true"><use href="#play"/></svg></button>
-      </div>
-    </section>
-    <section class="creators" id="creators" aria-labelledby="creators-title">
-      <div class="wrap creators-head">
-        <div class="strip-head">
-          <img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
-          <h2 id="creators-title" data-type>외국인이 만난 서울약과</h2>
-          <p class="film-subtitle" lang="en" data-reveal>Travelers Discover Seoul Yakgwa</p>
-        </div>
-        <div class="reel-controls" role="group" aria-label="영상 목록 이동">
-          <button type="button" data-step="-1" aria-label="이전 영상"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
-          <button type="button" id="reel-motion" aria-label="영상 목록 자동 스크롤 일시정지"><svg aria-hidden="true"><use href="#pause"/></svg></button>
-          <button type="button" data-step="1" aria-label="다음 영상"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
-        </div>
-      </div>
-      <div class="reel-window" tabindex="0" role="region" aria-label="크리에이터 영상, 좌우 방향키로 이동">
-        <div class="reel-track">
-          <div class="reel-set">
-            <article class="creator-card" data-clip="paripari">
-              <video class="creator-preview" muted loop playsinline preload="none" poster="media/creators/paripari-poster.webp" tabindex="-1" aria-hidden="true"></video>
-              <button type="button" class="creator-open" aria-label="여행의 추억을 담아 · @paripari.korea 영상 재생">
-                <span class="creator-caption"><strong>여행의 추억을 담아</strong><span lang="en">Seoul Memories in a Box</span><small>@paripari.korea</small></span>
-                <span class="creator-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
-              </button>
-            </article>
-            <article class="creator-card" data-clip="osanpo">
-              <video class="creator-preview" muted loop playsinline preload="none" poster="media/creators/osanpo-poster.webp" tabindex="-1" aria-hidden="true"></video>
-              <button type="button" class="creator-open" aria-label="서울에서 고른 선물 · @korea_osanpo_tv 영상 재생">
-                <span class="creator-caption"><strong>서울에서 고른 선물</strong><span lang="en">A Souvenir from Seoul</span><small>@korea_osanpo_tv</small></span>
-                <span class="creator-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
-              </button>
-            </article>
-            <article class="creator-card" data-clip="onikorea">
-              <video class="creator-preview" muted loop playsinline preload="none" poster="media/creators/onikorea-poster.webp" tabindex="-1" aria-hidden="true"></video>
-              <button type="button" class="creator-open" aria-label="동대문에서 맛본 약과 · @onikorea1 영상 재생">
-                <span class="creator-caption"><strong>동대문에서 맛본 약과</strong><span lang="en">Yakgwa in Dongdaemun</span><small>@onikorea1</small></span>
-                <span class="creator-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
-              </button>
-            </article>
+        <div class="walk-optics">
+          <div class="walk-screen">
+            <video id="walk-video" src="media/walk.mp4" poster="media/walk-poster.webp" muted loop playsinline preload="metadata" aria-label="경회루에서 청계천까지, 여섯 장면으로 떠나는 서울 산책"></video>
+            <div class="walk-tint"></div>
+            <p class="walk-place"><span id="walk-location">경복궁 경회루</span><span id="walk-location-en" lang="en">Gyeonghoeru Pavilion</span></p>
           </div>
+          <button class="walk-toggle motion-toggle" type="button" aria-label="서울 산책 영상 재생"><svg aria-hidden="true"><use href="#play"/></svg></button>
         </div>
-      </div>
-      <div id="creator-view" hidden>
-        <video id="creator-player" controls playsinline preload="none"></video>
-        <button type="button" id="creator-close" aria-label="크리에이터 영상 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
-      </div>
-    </section>
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="about-head">
-          <img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
-          <p class="eyebrow" lang="en">CORE VALUE</p>
-          <h2 id="about-title" data-reveal>내 몸을 생각한, <span>더 현명한 선택</span></h2>
-        </div>
-        <ol class="value-grid">
-          <li class="value-card">
-            <img src="media/ingredients/protein.webp" alt="" width="640" height="640" loading="lazy">
-            <svg class="value-icon" aria-hidden="true"><use href="#bean"/></svg>
-            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">01</span><h3>콩 단백질을 담아</h3><p>꽃무늬 약과 한 조각에 콩에서 온 식물성 단백질과 식이섬유를 담았어요.</p></div>
-          </li>
-          <li class="value-card">
-            <img src="media/ingredients/baked.webp" alt="" width="640" height="640" loading="lazy">
-            <svg class="value-icon" aria-hidden="true"><use href="#oven"/></svg>
-            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">02</span><h3>오븐에서 구운 약과</h3><p>꽃 모양으로 빚은 반죽을 오븐에 구워 담백하고 바삭한 식감을 살렸어요.</p></div>
-          </li>
-          <li class="value-card">
-            <img src="media/ingredients/allulose.webp" alt="" width="640" height="640" loading="lazy">
-            <svg class="value-icon" aria-hidden="true"><use href="#drop"/></svg>
-            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">03</span><h3>알룰로스의 달콤함</h3><p>약과 반죽에 알룰로스를 더해 은은한 단맛을 냈어요.</p></div>
-          </li>
-          <li class="value-card">
-            <img src="media/ingredients/soy.webp" alt="" width="640" height="640" loading="lazy">
-            <svg class="value-icon" aria-hidden="true"><use href="#mortar"/></svg>
-            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">04</span><h3>콩비지의 새로운 쓰임</h3><p>대상이 두부를 만들고 남은 콩비지를 약과의 재료로 다시 사용했어요.</p></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-    <section class="hero" id="yakgwa-film" aria-labelledby="movie-title">
-      <video id="hero-video" class="hero-video" muted loop playsinline preload="metadata" poster="media/hero-poster.webp" aria-hidden="true" tabindex="-1" src="media/hero-film.mp4"></video>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="wrap hero-content">
-        <img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
-        <h2 id="movie-title" data-type>해치가 소개하는 서울약과!</h2>
-        <p class="film-subtitle" lang="en" data-reveal>Meet Seoul Yakgwa with Haechi!</p>
-        <p class="hero-copy">꽃약과 한 조각, 국악으로 듣는 서울의 밤.</p>
-        <div class="hero-actions">
-          <button class="cta" data-film="0"><svg aria-hidden="true"><use href="#play"/></svg>필름 감상하기</button>
-          <a class="listen-link" href="#sounds"><svg aria-hidden="true"><use href="#earphones"/></svg>소리 미리 듣기</a>
-        </div>
-      </div>
-      <div class="hero-playback">
-        <div class="film-clock" aria-hidden="true"><span id="hero-time">00:00</span><div class="hero-progress"><i></i></div><span>00:30</span></div>
-        <button id="motion-toggle" class="motion-toggle" aria-label="배경 영상 재생" type="button"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <aside class="walk-hud" aria-label="풍경에 어울리는 음악">
+          <span class="hud-signal" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 11v6m5-12v18m5-15v12m5-17v22m5-15v8"/>
+            </svg>
+          </span>
+          <div class="hud-panel">
+            <p class="hud-context">경회루에서 듣는 추천곡</p>
+            <p id="walk-record">징 · 풍류</p>
+            <div class="hud-actions">
+              <button id="walk-listen" type="button" aria-label="징바라 〈풍류〉 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>듣기</span></button>
+              <a href="#sounds" class="hud-library">다섯 곡 보기</a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
     <section id="film" class="film" aria-labelledby="film-title">
@@ -238,6 +167,100 @@
             </button>
           </article>
         </div>
+      </div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about-head">
+          <img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
+          <p class="eyebrow" lang="en">CORE VALUE</p>
+          <h2 id="about-title" data-reveal>내 몸을 생각한, <span>더 현명한 선택</span></h2>
+        </div>
+        <ol class="value-grid">
+          <li class="value-card">
+            <img src="media/ingredients/protein.webp" alt="" width="640" height="640" loading="lazy">
+            <svg class="value-icon" aria-hidden="true"><use href="#bean"/></svg>
+            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">01</span><h3>콩 단백질을 담아</h3><p>꽃무늬 약과 한 조각에 콩에서 온 식물성 단백질과 식이섬유를 담았어요.</p></div>
+          </li>
+          <li class="value-card">
+            <img src="media/ingredients/baked.webp" alt="" width="640" height="640" loading="lazy">
+            <svg class="value-icon" aria-hidden="true"><use href="#oven"/></svg>
+            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">02</span><h3>오븐에서 구운 약과</h3><p>꽃 모양으로 빚은 반죽을 오븐에 구워 담백하고 바삭한 식감을 살렸어요.</p></div>
+          </li>
+          <li class="value-card">
+            <img src="media/ingredients/allulose.webp" alt="" width="640" height="640" loading="lazy">
+            <svg class="value-icon" aria-hidden="true"><use href="#drop"/></svg>
+            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">03</span><h3>알룰로스의 달콤함</h3><p>약과 반죽에 알룰로스를 더해 은은한 단맛을 냈어요.</p></div>
+          </li>
+          <li class="value-card">
+            <img src="media/ingredients/soy.webp" alt="" width="640" height="640" loading="lazy">
+            <svg class="value-icon" aria-hidden="true"><use href="#mortar"/></svg>
+            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">04</span><h3>콩비지의 새로운 쓰임</h3><p>대상이 두부를 만들고 남은 콩비지를 약과의 재료로 다시 사용했어요.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="hero" id="yakgwa-film" aria-labelledby="movie-title">
+      <video id="hero-video" class="hero-video" muted loop playsinline preload="metadata" poster="media/hero-poster.webp" aria-hidden="true" tabindex="-1" src="media/hero-film.mp4"></video>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
+        <h2 id="movie-title" data-type>해치가 소개하는 서울약과!</h2>
+        <p class="film-subtitle" lang="en" data-reveal>Meet Seoul Yakgwa with Haechi!</p>
+        <p class="hero-copy">꽃약과 한 조각, 국악으로 듣는 서울의 밤.</p>
+        <div class="hero-actions">
+          <button class="cta" data-film="0"><svg aria-hidden="true"><use href="#play"/></svg>필름 감상하기</button>
+          <a class="listen-link" href="#sounds"><svg aria-hidden="true"><use href="#earphones"/></svg>소리 미리 듣기</a>
+        </div>
+      </div>
+      <div class="hero-playback">
+        <div class="film-clock" aria-hidden="true"><span id="hero-time">00:00</span><div class="hero-progress"><i></i></div><span>00:30</span></div>
+        <button id="motion-toggle" class="motion-toggle" aria-label="배경 영상 재생" type="button"><svg aria-hidden="true"><use href="#play"/></svg></button>
+      </div>
+    </section>
+    <section class="creators" id="creators" aria-labelledby="creators-title">
+      <div class="wrap creators-head">
+        <div class="strip-head">
+          <img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
+          <h2 id="creators-title" data-type>외국인이 만난 서울약과</h2>
+          <p class="film-subtitle" lang="en" data-reveal>Travelers Discover Seoul Yakgwa</p>
+        </div>
+        <div class="reel-controls" role="group" aria-label="영상 목록 이동">
+          <button type="button" data-step="-1" aria-label="이전 영상"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+          <button type="button" id="reel-motion" aria-label="영상 목록 자동 스크롤 일시정지"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <button type="button" data-step="1" aria-label="다음 영상"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="reel-window" tabindex="0" role="region" aria-label="크리에이터 영상, 좌우 방향키로 이동">
+        <div class="reel-track">
+          <div class="reel-set">
+            <article class="creator-card" data-clip="paripari">
+              <video class="creator-preview" muted loop playsinline preload="none" poster="media/creators/paripari-poster.webp" tabindex="-1" aria-hidden="true"></video>
+              <button type="button" class="creator-open" aria-label="여행의 추억을 담아 · @paripari.korea 영상 재생">
+                <span class="creator-caption"><strong>여행의 추억을 담아</strong><span lang="en">Seoul Memories in a Box</span><small>@paripari.korea</small></span>
+                <span class="creator-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+              </button>
+            </article>
+            <article class="creator-card" data-clip="osanpo">
+              <video class="creator-preview" muted loop playsinline preload="none" poster="media/creators/osanpo-poster.webp" tabindex="-1" aria-hidden="true"></video>
+              <button type="button" class="creator-open" aria-label="서울에서 고른 선물 · @korea_osanpo_tv 영상 재생">
+                <span class="creator-caption"><strong>서울에서 고른 선물</strong><span lang="en">A Souvenir from Seoul</span><small>@korea_osanpo_tv</small></span>
+                <span class="creator-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+              </button>
+            </article>
+            <article class="creator-card" data-clip="onikorea">
+              <video class="creator-preview" muted loop playsinline preload="none" poster="media/creators/onikorea-poster.webp" tabindex="-1" aria-hidden="true"></video>
+              <button type="button" class="creator-open" aria-label="동대문에서 맛본 약과 · @onikorea1 영상 재생">
+                <span class="creator-caption"><strong>동대문에서 맛본 약과</strong><span lang="en">Yakgwa in Dongdaemun</span><small>@onikorea1</small></span>
+                <span class="creator-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div id="creator-view" hidden>
+        <video id="creator-player" controls playsinline preload="none"></video>
+        <button type="button" id="creator-close" aria-label="크리에이터 영상 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
       </div>
     </section>
     <section class="sounds" id="sounds" aria-labelledby="sound-title">
