@@ -10,6 +10,7 @@
   const motionButton = section.querySelector('#reel-motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const visibleCards = new Set();
+  const autoPixelsPerSecond = 96;
   let auto = !reduced.matches;
   let onScreen = false;
   let activeCard = null;
@@ -93,7 +94,7 @@
     const elapsed = lastFrame ? Math.min(now - lastFrame, 60) : 0;
     lastFrame = now;
     if (!hover && !drag && now >= holdUntil && !viewport.contains(document.activeElement)) {
-      remainder += elapsed * .031;
+      remainder += elapsed * autoPixelsPerSecond / 1000;
       const pixels = Math.floor(remainder);
       if (pixels) {
         viewport.scrollLeft += pixels;

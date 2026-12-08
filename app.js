@@ -332,19 +332,67 @@ function setupAmbientVideo(video, button, label) {
 
 const walkVideo = document.querySelector('#walk-video');
 setupAmbientVideo(walkVideo, document.querySelector('.walk-toggle'), '서울 산책 영상');
-setupAmbientVideo(document.querySelector('#jongno-video'), document.querySelector('.jongno-toggle'), '종로약과 배너 영상');
+const closingFilm = document.querySelector('#closing-film');
+const closingFullscreen = document.querySelector('#closing-fullscreen');
+setupAmbientVideo(document.querySelector('#closing-video'), document.querySelector('.closing-toggle'), '약과 영상');
+
+function syncClosingFullscreen() {
+  const expanded = document.fullscreenElement === closingFilm || closingFilm.classList.contains('closing-expanded');
+  closingFullscreen.setAttribute('aria-pressed', String(expanded));
+  closingFullscreen.setAttribute('aria-label', expanded ? '전체화면 닫기' : '약과 영상 전체화면');
+  closingFullscreen.querySelector('path').setAttribute('d', expanded
+    ? 'M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5'
+    : 'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5');
+}
+function setClosingOverlay(open) {
+  closingFilm.classList.toggle('closing-expanded', open);
+  document.body.classList.toggle('no-scroll', open);
+  syncClosingFullscreen();
+  if (!open) closingFullscreen.focus({preventScroll:true});
+}
+closingFullscreen.addEventListener('click', async () => {
+  if (closingFilm.classList.contains('closing-expanded')) {
+    setClosingOverlay(false);
+  } else if (document.fullscreenElement === closingFilm) {
+    await document.exitFullscreen();
+    syncClosingFullscreen();
+  } else if (document.fullscreenEnabled && closingFilm.requestFullscreen) {
+    try {
+      await closingFilm.requestFullscreen();
+      syncClosingFullscreen();
+    } catch {
+      setClosingOverlay(true);
+    }
+  } else {
+    setClosingOverlay(true);
+  }
+});
+document.addEventListener('fullscreenchange', syncClosingFullscreen);
+closingFilm.addEventListener('keydown', event => {
+  if (!closingFilm.classList.contains('closing-expanded')) return;
+  if (event.key === 'Escape') setClosingOverlay(false);
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    const other = event.target === closingFullscreen ? closingFilm.querySelector('.closing-toggle') : closingFullscreen;
+    other.focus();
+  }
+});
 const locationLabel = document.querySelector('#walk-location');
+const locationEnglish = document.querySelector('#walk-location-en');
 const walkStops = [
-  [0, '경복궁 경회루'], [68/24, '서울 돌담길'], [126/24, '홍대 거리'],
-  [176/24, '서촌 한옥 골목'], [230/24, '한강'], [296/24, '청계천']
+  [0, '경복궁 경회루', 'Gyeonghoeru Pavilion'], [68/24, '서울 돌담길', 'Seoul’s Stone Wall Walk'],
+  [126/24, '홍대 거리', 'Hongdae Street'], [176/24, '서촌 한옥 골목', 'Seochon Hanok Alley'],
+  [230/24, '한강', 'Hangang River'], [296/24, '청계천', 'Cheonggyecheon Stream']
 ];
 function updateLocation() {
-  let place = walkStops[0][1];
-  for (const [start, name] of walkStops) {
-    if (walkVideo.currentTime < start) break;
-    place = name;
+  let stop = walkStops[0];
+  for (const scene of walkStops) {
+    if (walkVideo.currentTime < scene[0]) break;
+    stop = scene;
   }
-  if (locationLabel.textContent !== place) locationLabel.textContent = place;
+  if (locationLabel.textContent === stop[1]) return;
+  locationLabel.textContent = stop[1];
+  locationEnglish.textContent = stop[2];
 }
 walkVideo.addEventListener('timeupdate', updateLocation);
 walkVideo.addEventListener('seeked', updateLocation);
@@ -355,6 +403,10 @@ const titleObserver = new IntersectionObserver(entries => {
     const title = entry.target;
     titleObserver.unobserve(title);
     if (motionPreference.matches) continue;
+    if (title.hasAttribute('data-reveal')) {
+      title.classList.add('copy-arrives');
+      continue;
+    }
     const phrase = title.textContent;
     const isEnglish = title.lang === 'en';
     const pace = isEnglish ? 25 : 54;
@@ -387,7 +439,7 @@ const titleObserver = new IntersectionObserver(entries => {
     }, delay + 120);
   }
 }, {threshold:.15});
-document.querySelectorAll('[data-type]').forEach(title => titleObserver.observe(title));
+document.querySelectorAll('[data-type], [data-reveal]').forEach(title => titleObserver.observe(title));
 
 const backgroundMusic = document.querySelector('#background-music');
 const musicToggle = document.querySelector('#music-toggle');
