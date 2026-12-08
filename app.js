@@ -1,0 +1,392 @@
+const tracks = [
+  {
+    "slug": "namsan",
+    "name": "남산, 가야금 한 줄",
+    "en": "NAMSAN",
+    "alt": "서울 야경을 내려다보는 케이블카 속 소울프렌즈",
+    "record": "가야금 〈아리랑 01〉",
+    "duration": 9.6,
+    "peaks": [ 79, 37, 48, 47, 37, 34, 58, 46, 32, 34, 24, 52, 43, 42, 38, 34, 31, 44, 42, 100, 81, 63, 54, 50, 42, 71, 41, 31, 29, 45, 48, 53, 57, 43, 43, 41, 49, 70, 88, 52, 38, 33, 64, 42, 55, 38, 82, 56, 44, 52, 54, 56, 48, 44, 43, 40, 60, 57, 45, 43, 40, 38, 60, 59, 44, 39, 35, 68, 42, 45, 43, 40, 34, 54, 51, 29
+    ],
+    "image": "media/namsan.webp"
+  },
+  {
+    "slug": "market",
+    "name": "장터, 장구의 장단",
+    "en": "WINTER MARKET",
+    "alt": "겨울 장터의 약과 가게 앞에 선 소울프렌즈",
+    "record": "사물장구 〈굿거리 - 유형 1〉",
+    "duration": 9.0,
+    "peaks": [ 99, 56, 45, 100, 54, 41, 33, 25, 28, 58, 52, 47, 63, 33, 26, 25, 22, 65, 91, 53, 40, 32, 24, 85, 83, 52, 40, 32, 26, 90, 72, 49, 38, 31, 26, 92, 65, 49, 95, 63, 48, 38, 30, 26, 42, 54, 52, 63, 48, 30, 27, 24, 24, 91, 69, 90, 47, 36, 50, 62, 43, 48, 71, 50, 38, 78, 85, 68, 67, 47, 33, 25, 20, 16, 14, 12
+    ],
+    "image": "media/market.webp"
+  },
+  {
+    "slug": "gate",
+    "name": "광화문, 징의 여운",
+    "en": "GWANGHWAMUN",
+    "alt": "빛으로 물든 광화문과 문 앞에 이어지는 돌다리",
+    "record": "징바라 〈풍류〉",
+    "duration": 11.2,
+    "peaks": [ 100, 97, 89, 84, 78, 73, 70, 67, 64, 62, 60, 57, 56, 54, 53, 52, 52, 51, 50, 50, 50, 51, 50, 50, 49, 48, 47, 47, 46, 46, 47, 46, 46, 46, 46, 46, 46, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 46, 46, 45, 44, 44, 42, 42, 40, 40, 39, 38, 38, 37, 36, 35, 35, 34, 33, 32, 32, 31, 30, 30, 29, 28, 28, 26, 21, 16
+    ],
+    "image": "media/gate.webp"
+  },
+  {
+    "slug": "bukchon",
+    "name": "북촌, 대금의 숨결",
+    "en": "BUKCHON",
+    "alt": "북촌한옥마을",
+    "record": "대금 〈세령산 010〉",
+    "duration": 11.11,
+    "peaks": [ 95, 100, 96, 94, 94, 95, 95, 96, 96, 96, 97, 95, 94, 94, 93, 97, 97, 98, 64, 57, 15, 15, 13, 74, 81, 77, 92, 95, 83, 93, 72, 65, 52, 66, 32, 67, 72, 75, 79, 83, 84, 84, 83, 84, 82, 77, 79, 73, 72, 74, 82, 85, 76, 69, 23, 16, 13, 60, 82, 70, 72, 76, 81, 84, 74, 65, 53, 67, 73, 60, 82, 80, 71, 60, 57, 30
+    ],
+    "image": "media/landmarks/bukchon.webp"
+  },
+  {
+    "slug": "seouldal",
+    "name": "서울달, 해금의 가락",
+    "en": "SEOULDAL",
+    "alt": "여의도 서울달",
+    "record": "해금 〈한강수타령 001〉",
+    "duration": 10.65,
+    "peaks": [ 67, 98, 100, 83, 78, 70, 58, 52, 58, 68, 72, 59, 59, 68, 84, 94, 94, 83, 71, 79, 69, 56, 58, 53, 75, 83, 78, 55, 33, 32, 54, 38, 35, 38, 30, 22, 23, 54, 62, 57, 45, 57, 65, 58, 50, 37, 73, 78, 77, 39, 37, 57, 49, 39, 46, 79, 83, 90, 48, 51, 69, 77, 68, 58, 45, 45, 48, 49, 54, 61, 73, 61, 37, 22, 15, 12
+    ],
+    "image": "media/landmarks/seouldal.webp"
+  }
+];
+const audio = document.querySelector('#sound-player');
+const toggle = document.querySelector('#audio-toggle');
+const seek = document.querySelector('#seek');
+const timer = document.querySelector('#timer');
+const waveform = document.querySelector('.waveform');
+const trackButtons = [...document.querySelectorAll('[data-track]')];
+const soundStatus = document.querySelector('#sound-status');
+let activeTrack = 0;
+
+function clock(seconds) {
+  const whole = Math.floor(seconds || 0);
+  return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+}
+function drawWave() {
+  waveform.replaceChildren(...tracks[activeTrack].peaks.map(height => {
+    const bar = document.createElement('i');
+    bar.style.height = height + '%';
+    return bar;
+  }));
+}
+function updateProgress() {
+  const duration = audio.duration || tracks[activeTrack].duration;
+  const fraction = audio.currentTime / duration;
+  seek.value = fraction * 100;
+  seek.setAttribute('aria-valuetext', clock(audio.currentTime) + ' / ' + clock(duration));
+  timer.textContent = clock(audio.currentTime) + ' / ' + clock(Math.round(duration));
+  [...waveform.children].forEach((bar, i) => bar.classList.toggle('past', i < fraction * waveform.children.length));
+}
+function updatePlayback() {
+  const playing = !audio.paused && !audio.ended;
+  toggle.querySelector('use').setAttribute('href', playing ? '#pause' : '#play');
+  toggle.setAttribute('aria-label', tracks[activeTrack].name + (playing ? ' 일시정지' : ' 재생'));
+  trackButtons.forEach((button, i) => {
+    const selected = i === activeTrack;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+    const action = selected && playing ? '일시정지' : '듣기';
+    button.setAttribute('aria-label', tracks[i].name + ' ' + action);
+  });
+}
+function playAudio() {
+  soundStatus.textContent = '';
+  audio.play().catch(error => {
+    if (error.name !== 'AbortError') soundStatus.textContent = '소리를 재생할 수 없습니다. 재생 버튼을 다시 눌러 주세요.';
+  });
+}
+function toggleAudio() {
+  if (audio.paused || audio.ended) playAudio();
+  else audio.pause();
+}
+trackButtons.forEach((button, index) => button.addEventListener('click', () => {
+  if (index === activeTrack) { toggleAudio(); return; }
+  activeTrack = index;
+  const track = tracks[index];
+  const picture = document.querySelector('#sound-image');
+  picture.src = track.image;
+  picture.alt = track.alt;
+  document.querySelector('#scene-en').textContent = track.en;
+  document.querySelector('#scene-title').textContent = track.name;
+  audio.src = 'media/' + track.slug + '.mp3';
+  drawWave();
+  updateProgress();
+  updatePlayback();
+  playAudio();
+}));
+toggle.addEventListener('click', toggleAudio);
+seek.addEventListener('input', () => {
+  if (Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(seek.value) / 100;
+});
+['play','pause','ended'].forEach(evt => audio.addEventListener(evt, updatePlayback));
+['loadedmetadata','timeupdate','ended'].forEach(evt => audio.addEventListener(evt, updateProgress));
+drawWave();
+updateProgress();
+updatePlayback();
+
+const dialog = document.querySelector('#film-dialog');
+const film = dialog.querySelector('video');
+const screenPlayer = dialog.querySelector('.screen-player');
+const screenOptions = dialog.querySelector('.screen-options');
+let hideToolsTimer;
+
+function showScreenTools() {
+  screenPlayer.classList.remove('idle');
+  clearTimeout(hideToolsTimer);
+  if (!screenOptions.open && !film.paused) {
+    hideToolsTimer = setTimeout(() => screenPlayer.classList.add('idle'), 2300);
+  }
+}
+function closeFilm() {
+  if (dialog.open) dialog.close();
+  if (document.fullscreenElement === screenPlayer && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  } else if (document.webkitFullscreenElement === screenPlayer && document.webkitExitFullscreen) {
+    document.webkitExitFullscreen();
+  }
+}
+function fullscreenChanged(event) {
+  const active = document.fullscreenElement || document.webkitFullscreenElement;
+  if (!active && dialog.open && event.target === screenPlayer) closeFilm();
+}
+document.addEventListener('fullscreenchange', fullscreenChanged);
+document.addEventListener('webkitfullscreenchange', fullscreenChanged);
+film.addEventListener('webkitendfullscreen', closeFilm);
+['pointermove','pointerdown','keydown'].forEach(event => screenPlayer.addEventListener(event, showScreenTools));
+['play','pause','ended'].forEach(event => film.addEventListener(event, showScreenTools));
+screenOptions.addEventListener('toggle', showScreenTools);
+function enterFullscreen() {
+  if (screenPlayer.requestFullscreen && document.fullscreenEnabled) {
+    screenPlayer.requestFullscreen().catch(() => {});
+  } else if (screenPlayer.webkitRequestFullscreen && document.webkitFullscreenEnabled) {
+    screenPlayer.webkitRequestFullscreen();
+  } else if (film.webkitEnterFullscreen && film.readyState >= 1) {
+    try { film.webkitEnterFullscreen(); } catch { /* The edge-to-edge player is already visible. */ }
+  }
+}
+
+const filmError = dialog.querySelector('.film-error');
+const mixes = [...dialog.querySelectorAll('[data-mix]')];
+let filmMix = 'original';
+let pendingSeek = null;
+function openAt(seconds, play) {
+  if (pendingSeek) film.removeEventListener('loadedmetadata', pendingSeek);
+  pendingSeek = () => { film.currentTime = seconds; pendingSeek = null; };
+  if (film.readyState >= 1) pendingSeek();
+  else film.addEventListener('loadedmetadata', pendingSeek, {once:true});
+  if (play) film.play().catch(error => {
+    if (dialog.open && error.name !== 'AbortError') filmError.textContent = '영상의 재생 버튼을 눌러 감상을 시작해 주세요.';
+  });
+}
+document.querySelectorAll('[data-film]').forEach(button => button.addEventListener('click', () => {
+  audio.pause();
+  filmError.textContent = '';
+  screenOptions.open = false;
+  dialog.showModal();
+  document.body.classList.add('no-scroll');
+  openAt(Number(button.dataset.film), true);
+  enterFullscreen();
+  showScreenTools();
+}));
+mixes.forEach(button => button.addEventListener('click', () => {
+  if (filmMix === button.dataset.mix) return;
+  const play = !film.paused && !film.ended;
+  const seconds = film.currentTime;
+  filmMix = button.dataset.mix;
+  film.src = filmMix === 'original' ? 'media/seoul-night.mp4' : 'media/seoul-night-gugak.mp4';
+  film.load();
+  mixes.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+  openAt(seconds, play);
+}));
+film.addEventListener('playing', () => {filmError.textContent = '';});
+dialog.querySelector('.screen-close').addEventListener('click', closeFilm);
+dialog.addEventListener('cancel', event => { event.preventDefault(); closeFilm(); });
+dialog.addEventListener('close', () => {
+  film.pause();
+  clearTimeout(hideToolsTimer);
+  document.body.classList.remove('no-scroll');
+});
+
+const backdropFilm = document.querySelector('#hero-video');
+const motionToggle = document.querySelector('#motion-toggle');
+const timeLabel = document.querySelector('#hero-time');
+const progressBar = document.querySelector('.hero-progress i');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionEnabled = !motionPreference.matches;
+let heroVisible = true;
+function syncHeroPlayback() {
+  if (motionEnabled && heroVisible && !document.hidden && !document.querySelector('dialog[open]')) {
+    backdropFilm.play().catch(() => { /* The play control remains available when autoplay is blocked. */ });
+  } else {
+    backdropFilm.pause();
+  }
+}
+function updateHeroControl() {
+  const paused = backdropFilm.paused;
+  motionToggle.setAttribute('aria-label', paused ? '배경 영상 재생' : '배경 영상 일시정지');
+  motionToggle.setAttribute('title', motionToggle.getAttribute('aria-label'));
+  motionToggle.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
+}
+motionToggle.addEventListener('click', () => {
+  motionEnabled = backdropFilm.paused;
+  syncHeroPlayback();
+});
+backdropFilm.addEventListener('timeupdate', () => {
+  timeLabel.textContent = clock(backdropFilm.currentTime).padStart(5, '0');
+  const progress = backdropFilm.duration ? backdropFilm.currentTime / backdropFilm.duration : 0;
+  progressBar.style.transform = 'scaleX(' + progress + ')';
+});
+backdropFilm.addEventListener('play', updateHeroControl);
+backdropFilm.addEventListener('pause', updateHeroControl);
+motionPreference.addEventListener('change', () => {
+  motionEnabled = !motionPreference.matches;
+  syncHeroPlayback();
+});
+new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting;
+  syncHeroPlayback();
+}).observe(backdropFilm);
+new MutationObserver(syncHeroPlayback).observe(dialog, {attributes:true, attributeFilter:['open']});
+document.addEventListener('visibilitychange', syncHeroPlayback);
+backdropFilm.muted = true;
+syncHeroPlayback();
+updateHeroControl();
+
+dialog.querySelectorAll('[data-jump]').forEach(button => {
+  button.addEventListener('click', () => openAt(Number(button.dataset.jump), true));
+});
+
+const landmarkCards = document.querySelectorAll('.landmark-card');
+const revealCards = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('arrived');
+      revealCards.unobserve(entry.target);
+    }
+  }
+}, {threshold: 0.1});
+
+landmarkCards.forEach((article, index) => {
+  article.style.setProperty('--entry-delay', (index * 100) + 'ms');
+  revealCards.observe(article);
+  const card = article.querySelector('.landmark-flip');
+  const front = card.querySelector('.card-package');
+  const back = card.querySelector('.card-place');
+  let pinned = false;
+
+  function showPhoto(show) {
+    card.setAttribute('aria-pressed', String(show));
+    front.setAttribute('aria-hidden', String(show));
+    back.setAttribute('aria-hidden', String(!show));
+  }
+
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') showPhoto(true);
+  });
+  card.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') showPhoto(pinned);
+  });
+  card.addEventListener('click', () => {
+    pinned = !pinned;
+    showPhoto(pinned);
+  });
+});
+
+const walkVideo = document.querySelector('#walk-video');
+const walkToggle = document.querySelector('.walk-toggle');
+let walkEnabled = !motionPreference.matches;
+let walkVisible = false;
+function updateWalk() {
+  if (walkEnabled && walkVisible && !document.hidden && !document.querySelector('dialog[open]')) {
+    walkVideo.play().catch(() => {});
+  } else {
+    walkVideo.pause();
+  }
+}
+function updateWalkControl() {
+  walkToggle.setAttribute('aria-label', walkVideo.paused ? '서울 산책 영상 재생' : '서울 산책 영상 일시정지');
+  walkToggle.querySelector('use').setAttribute('href', walkVideo.paused ? '#play' : '#pause');
+}
+walkToggle.addEventListener('click', () => {
+  walkEnabled = walkVideo.paused;
+  updateWalk();
+});
+walkVideo.addEventListener('play', updateWalkControl);
+walkVideo.addEventListener('pause', updateWalkControl);
+new IntersectionObserver(([entry]) => {
+  walkVisible = entry.isIntersecting;
+  updateWalk();
+}).observe(walkVideo);
+document.addEventListener('visibilitychange', updateWalk);
+for (const modal of document.querySelectorAll('dialog')) {
+  new MutationObserver(updateWalk).observe(modal, {attributes: true, attributeFilter: ['open']});
+}
+motionPreference.addEventListener('change', () => {
+  walkEnabled = !motionPreference.matches;
+  updateWalk();
+});
+
+const backgroundMusic = document.querySelector('#background-music');
+const musicToggle = document.querySelector('#music-toggle');
+const creatorPlayer = document.querySelector('#creator-player');
+const preferenceKey = 'seoul-yakgwa-background-music';
+let musicEnabled = true;
+let musicStarted = false;
+let pendingMusicPlay = false;
+
+try {
+  musicEnabled = localStorage.getItem(preferenceKey) !== 'off';
+} catch { /* Local files and private windows can disable storage. */ }
+backgroundMusic.volume = 0.22;
+
+function updateMusicButton() {
+  const enabled = musicEnabled && musicStarted;
+  musicToggle.setAttribute('aria-pressed', String(enabled));
+  musicToggle.title = enabled ? '배경음악 끄기' : '배경음악 켜기';
+}
+function foregroundAudioActive() {
+  return dialog.open || (!audio.paused && !audio.ended) || (!creatorPlayer.paused && !creatorPlayer.ended);
+}
+function syncBackgroundMusic() {
+  if (!musicEnabled || document.hidden || foregroundAudioActive()) {
+    backgroundMusic.pause();
+    return;
+  }
+  if (!backgroundMusic.paused || pendingMusicPlay) return;
+  pendingMusicPlay = true;
+  backgroundMusic.play().then(() => {
+    musicStarted = true;
+  }).catch(error => {
+    if (error.name !== 'AbortError') musicStarted = false;
+  }).finally(() => {
+    pendingMusicPlay = false;
+    updateMusicButton();
+  });
+}
+musicToggle.addEventListener('click', () => {
+  musicEnabled = musicToggle.getAttribute('aria-pressed') !== 'true';
+  musicStarted = musicEnabled;
+  try {
+    localStorage.setItem(preferenceKey, musicEnabled ? 'on' : 'off');
+  } catch { /* Keep the preference for this visit. */ }
+  updateMusicButton();
+  syncBackgroundMusic();
+});
+document.addEventListener('click', event => {
+  if (event.isTrusted && !musicStarted && !musicToggle.contains(event.target)) syncBackgroundMusic();
+});
+for (const player of [audio, creatorPlayer]) {
+  for (const event of ['play','pause','ended','error']) player.addEventListener(event, syncBackgroundMusic);
+}
+new MutationObserver(syncBackgroundMusic).observe(dialog, {attributes:true, attributeFilter:['open']});
+document.addEventListener('visibilitychange', syncBackgroundMusic);
+window.addEventListener('pageshow', syncBackgroundMusic);
+window.addEventListener('pagehide', () => backgroundMusic.pause());
+updateMusicButton();
+syncBackgroundMusic();

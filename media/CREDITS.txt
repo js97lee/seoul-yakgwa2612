@@ -1,0 +1,103 @@
+서울약과 프로모션 시안 자료 정보
+
+제목 서체
+부산단디명조 Bold — 부산광역시. 공공누리 제1유형.
+https://noonnu.cc/font_page/1990
+https://www.kogl.or.kr/info/licenseType1.do
+
+본문과 UI 서체
+나눔스퀘어 네오 — 네이버. 디자인 산돌. SIL Open Font License 1.1.
+https://campaign.naver.com/nanumsquare_neo/
+라이선스 전문은 함께 배포하는 FONT-LICENSE.txt를 참조.
+
+패키지
+DDP디자인스토어 서울약과 상품 페이지의 패키지 렌더링을 각 디자인·각도별로 발췌해 웹에 맞게 최적화했습니다.
+https://www.ddpdesignstore.org/goods/goods_view.php?goodsNo=1000003577
+
+로고
+서울특별시 도시브랜드 서울마이소울 기본 가로형 — 서울특별시
+https://www.seoul.go.kr/seoul/brand.do
+대상주식회사 CI — 대상주식회사
+https://www.daesang.com/kr/company/ci.jsp
+
+음원
+국립국악원 국악기 디지털 음원. 공공누리 제1유형(출처표시).
+가야금 〈아리랑 01〉 s1-914-001
+사물장구 〈굿거리 - 유형 1〉 m9-601-i01
+징바라 〈풍류〉 i4-601-h01
+원본 연주를 발췌하고 길이와 음량을 편집했습니다.
+https://www.gugak.go.kr/digitaleum/front/phrase/list.do
+https://www.kogl.or.kr/info/licenseType1.do
+
+영상
+의뢰인이 제공한 〈약과_아나몰픽〉. 원본과 국악 편집본을 수록했습니다.
+
+추가 음원
+bukchon.mp3 · 대금 〈세령산 010〉
+저작권자 및 제공 기관: 국립국악원
+자료: 국악기 디지털 음원 악구, 풍류 세령산, 원곡 코드 w3-143-010
+편집: 원본 WAV의 앞부분 11.11초 발췌, 페이드와 음량 조정.
+원출처: https://www.gugak.go.kr/digitaleum/front/phrase/list.do?instrCd=PHINST0008&genreCd=GENR0007&instrName=%EB%8C%80%EA%B8%88
+미리듣기: https://www.gugak.go.kr/digitaleum/front/preSound/phrase/play.do?phrase_cd=w3-143-010
+
+seouldal.mp3 · 해금 〈한강수타령 001〉
+저작권자 및 제공 기관: 국립국악원
+자료: 국악기 디지털 음원 악구, 경기민요 한강수타령, 원곡 코드 s3-916-001
+편집: 원본 WAV의 앞부분 10.65초 발췌, 페이드와 음량 조정.
+원출처: https://www.gugak.go.kr/digitaleum/front/phrase/list.do?instrCd=PHINST0003&genreCd=GENR0002&instrName=%ED%95%B4%EA%B8%88
+미리듣기: https://www.gugak.go.kr/digitaleum/front/preSound/phrase/play.do?phrase_cd=s3-916-001
+
+이용 조건: 공공누리 제1유형(출처표시). 상업적 이용 및 변경 가능. 출처 하이퍼링크를 함께 표시.
+https://www.kogl.or.kr/info/licenseType1.do
+국립국악원 제공 페이지의 저작물 표시: https://www.gugak.go.kr/digitaleum/front/phrase/list.do
+장소와 내용
+서울 홍대 상권의 낮 거리. 촬영자가 사람들 사이를 따라 상점들이 마주 본 골목을 눈높이에서 계속 걸어간다. 영상에 보이는 장소는 홍대로, 다른 서울 명소로 소개하지 않는다.
+
+영상 출처
+거열 박, “People Walking in a Busy Street at Hongdae”, Pexels, 2021년 6월 9일.
+https://www.pexels.com/video/people-walking-in-a-busy-street-at-hongdae-8275531/
+공식 Free download 링크 https://www.pexels.com/download/video/8275531/
+
+이용 조건
+Pexels License. 영상의 무료 다운로드·편집·웹사이트 및 홍보 캠페인 사용 허용. 인물이나 영상 속 상표가 제품을 보증한다고 암시하는 용도는 제외한다.
+https://www.pexels.com/license/
+
+제작 내역
+공식 다운로드로 받은 46.42초 소스의 00:12~00:36 구간을 발췌해 1280×720 H.264 무음 파일로 만들었다. 표지는 발췌본 00:14의 동일 영상 프레임이다.
+
+서울 약과 명소 사진 · 출처와 이용조건
+
+gwanghwamun.webp — 광화문, 밤에 눈이 내리는 광화문과 해치 석상. 1080×810.
+사진 @PENSIVITE (원본 EXIF의 작가 및 저작권자), 서울관광재단 서울관광아카이브 「광화문」, 공공누리 제1유형. 크기 조정·WebP 변환.
+https://archive.visitseoul.net/ko/contents/ARP007nk1
+
+namsan-trail.webp — 남산 하늘숲길, 가을 숲의 나무 사이를 잇는 보행 데크와 산책하는 사람들. 853×523.
+제공 서울특별시 중부공원여가센터, 「(수)남산하늘숲길 힐링여행」(2026), 서울시 공공서비스예약 등록 대표 이미지. 개인 촬영자 미표기. 프로그램 카드에서 현장 사진 부분을 발췌한 후 WebP 변환.
+원 자료 https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S261019170556220717
+대표 이미지 https://yeyak.seoul.go.kr/cmsdata/web_upload/svc/20261019/1792397253664DCQ0HA63KGVHN6IK4QF6LB0R6.png
+제공 메타데이터와 이용조건 https://data.seoul.go.kr/dataList/OA-2269/S/1/datasetView.do
+서울시 문화행사 공공서비스예약 정보는 이미지 주소(IMGURL)를 포함해 공개하며, 서울특별시의 공공누리 제1유형 자료. 용산구 개별 데이터의 저작권자 서울특별시, 제3저작권자 없음. https://data.seoul.go.kr/dataList/OA-12213/S/1/datasetView.do
+
+ddp.webp — 동대문디자인플라자, 건물의 둥근 지붕과 옥상 공원, 주변 도심이 보이는 항공 사진. 1080×719.
+제공 서울관광재단 서울관광아카이브 「동대문디자인플라자_드론」, 공공누리 제1유형. 개인 촬영자 미표기. 크기 조정·WebP 변환.
+https://archive.visitseoul.net/ko/contents/ARP007nc1
+
+bukchon.webp — 북촌한옥마을, 길 양쪽 한옥의 기와와 나무 대문 사이로 이어지는 골목. 1080×720.
+사진 Lee MK (원본 EXIF의 작가 및 저작권자), 서울관광재단 서울관광아카이브 「북촌 한옥마을」, 공공누리 제1유형. 크기 조정·WebP 변환.
+https://archive.visitseoul.net/ko/contents/ARP00g721
+
+seouldal.webp — 여의도 서울달, 야경 위로 떠오른 노란 서울달 기구. 1080×608.
+제공 서울관광재단 서울관광아카이브 「서울달」, 공공누리 제1유형. 개인 촬영자 미표기. 크기 조정·WebP 변환.
+https://archive.visitseoul.net/ko/contents/ARP00fkz1
+
+공공누리 제1유형 (출처표시, 상업적 이용 및 변경 가능)
+https://www.kogl.or.kr/info/licenseType1.do
+서울관광재단은 개별 자료 출처 및 저작권 정책 링크 표기를 요청함.
+https://archive.visitseoul.net/ko/page/copyright
+
+배경음악
+종로약과 프로젝트에서 사용한 kxizy-bgm.mp3 원본 음원을 수록했습니다.
+
+크리에이터 영상
+paripari.korea · korea_osanpo_tv · onikorea1
+서울약과 캠페인에서 제공한 세 영상을 웹 재생용으로 변환하고, 각 영상에서 무음 미리보기와 포스터를 발췌했습니다.
