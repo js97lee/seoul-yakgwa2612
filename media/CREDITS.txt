@@ -50,20 +50,47 @@ seouldal.mp3 · 해금 〈한강수타령 001〉
 이용 조건: 공공누리 제1유형(출처표시). 상업적 이용 및 변경 가능. 출처 하이퍼링크를 함께 표시.
 https://www.kogl.or.kr/info/licenseType1.do
 국립국악원 제공 페이지의 저작물 표시: https://www.gugak.go.kr/digitaleum/front/phrase/list.do
-장소와 내용
-서울 홍대 상권의 낮 거리. 촬영자가 사람들 사이를 따라 상점들이 마주 본 골목을 눈높이에서 계속 걸어간다. 영상에 보이는 장소는 홍대로, 다른 서울 명소로 소개하지 않는다.
+서울 산책 영상
+서울 산책 — 원본과 편집 기록
 
-영상 출처
-거열 박, “People Walking in a Busy Street at Hongdae”, Pexels, 2021년 6월 9일.
+완성본은 서로 다른 서울 실사 촬영본 여섯 편을 연결한 약 15초 분량의 무음 영상이다. 각 소스의 공식 무료 다운로드를 사용했다. 아래 시간은 완성본 재생 기준이며 소수점 둘째 자리에서 반올림했다.
+
+00.00–02.83  경복궁 경회루 / 대정 김
+연못과 수면에 비친 경회루, 앞쪽 버드나무를 함께 담은 장면. 첫 장면의 0.7초 지점을 포스터로 사용했다.
+https://www.pexels.com/video/peaceful-reflection-at-gyeongbokgung-palace-40570521/
+다운로드 https://www.pexels.com/download/video/40570521/
+
+02.83–05.25  서울 돌담 산책길 / FREE VIDEO HAPPY
+나무 그늘과 양옆 돌담 사이의 길을 보행 높이에서 바라본 장면. 원 제작자의 설명에는 ‘서울의 나무가 늘어선 길’로 소개되어 있어 세부 도로명을 붙이지 않았다.
+https://www.pexels.com/video/scenic-stroll-along-seoul-s-tranquil-pathway-37583759/
+다운로드 https://www.pexels.com/download/video/37583759/
+
+05.25–07.33  홍대 거리 / 거열 박
+카메라가 보행자와 상점 사이로 전진하는 1인칭 시점이다.
 https://www.pexels.com/video/people-walking-in-a-busy-street-at-hongdae-8275531/
-공식 Free download 링크 https://www.pexels.com/download/video/8275531/
+다운로드 https://www.pexels.com/download/video/8275531/
 
-이용 조건
-Pexels License. 영상의 무료 다운로드·편집·웹사이트 및 홍보 캠페인 사용 허용. 인물이나 영상 속 상표가 제품을 보증한다고 암시하는 용도는 제외한다.
+07.33–09.58  서촌 한옥 골목 / FREE VIDEO HAPPY
+낮은 지붕과 처마 아래로 오후 햇빛이 드는 골목. 제작자가 지정한 장소는 서울 서촌이다.
+https://www.pexels.com/video/a-small-courtyard-with-a-brick-wall-and-a-motorcycle-28147662/
+다운로드 https://www.pexels.com/download/video/28147662/
+
+09.58–12.33  서울 한강 / Jueon Kim 김주언
+노을 아래로 교량을 지나는 차량과 강 건너 도시 윤곽이 보인다. 이 컷은 높은 위치에서 도시 전체를 바라보는 전경이다.
+https://www.pexels.com/video/scenic-seoul-cityscape-at-twilight-37522118/
+다운로드 https://www.pexels.com/download/video/37522118/
+
+12.33–15.04  청계천 / FREE VIDEO HAPPY
+도심 불빛 아래 청계천 산책로와 하천을 바라보는 야경이다.
+https://www.pexels.com/video/cheonggyecheon-stream-19847005/
+다운로드 https://www.pexels.com/download/video/19847005/
+
+모든 소스에 적용되는 사용 조건
+Pexels License. 웹사이트 및 제품 홍보물 제작을 위한 다운로드, 사용 및 편집을 허용한다. 저자 표기는 선택 사항이다. 인물·상표가 제품을 보증한다고 암시하는 사용은 허용되지 않는다.
 https://www.pexels.com/license/
 
-제작 내역
-공식 다운로드로 받은 46.42초 소스의 00:12~00:36 구간을 발췌해 1280×720 H.264 무음 파일로 만들었다. 표지는 발췌본 00:14의 동일 영상 프레임이다.
+편집
+원본의 일부를 순서대로 이어 붙이고 16:9로 맞췄다. 컷별 노출과 채도를 맞추고 일부에 완만한 확대를 적용했다. 홍대 장면은 촬영 당시의 보행 움직임을 살렸다. 원본 오디오는 사용하지 않았다.
 
 서울 약과 명소 사진 · 출처와 이용조건
 
@@ -101,3 +128,10 @@ https://archive.visitseoul.net/ko/page/copyright
 크리에이터 영상
 paripari.korea · korea_osanpo_tv · onikorea1
 서울약과 캠페인에서 제공한 세 영상을 웹 재생용으로 변환하고, 각 영상에서 무음 미리보기와 포스터를 발췌했습니다.
+
+종로약과 배너
+종로약과 공식 첫 화면의 hero-banner.mp4와 해당 영상에서 추출한 포스터입니다.
+https://jongno-yakgwa.netlify.app/
+
+타이틀 삽화
+광화문과 남산서울타워를 표현한 이 페이지용 생성형 일러스트레이션입니다.

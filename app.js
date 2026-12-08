@@ -298,39 +298,96 @@ landmarkCards.forEach((article, index) => {
   });
 });
 
-const walkVideo = document.querySelector('#walk-video');
-const walkToggle = document.querySelector('.walk-toggle');
-let walkEnabled = !motionPreference.matches;
-let walkVisible = false;
-function updateWalk() {
-  if (walkEnabled && walkVisible && !document.hidden && !document.querySelector('dialog[open]')) {
-    walkVideo.play().catch(() => {});
-  } else {
-    walkVideo.pause();
+function setupAmbientVideo(video, button, label) {
+  let enabled = !motionPreference.matches;
+  let visible = false;
+  function sync() {
+    if (enabled && visible && !document.hidden && !dialog.open) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
   }
+  function updateButton() {
+    button.setAttribute('aria-label', label + (video.paused ? ' 재생' : ' 일시정지'));
+    button.querySelector('use').setAttribute('href', video.paused ? '#play' : '#pause');
+  }
+  button.addEventListener('click', () => {
+    enabled = video.paused;
+    sync();
+  });
+  video.addEventListener('play', updateButton);
+  video.addEventListener('pause', updateButton);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(video);
+  document.addEventListener('visibilitychange', sync);
+  new MutationObserver(sync).observe(dialog, {attributes:true, attributeFilter:['open']});
+  motionPreference.addEventListener('change', () => {
+    enabled = !motionPreference.matches;
+    sync();
+  });
 }
-function updateWalkControl() {
-  walkToggle.setAttribute('aria-label', walkVideo.paused ? '서울 산책 영상 재생' : '서울 산책 영상 일시정지');
-  walkToggle.querySelector('use').setAttribute('href', walkVideo.paused ? '#play' : '#pause');
+
+const walkVideo = document.querySelector('#walk-video');
+setupAmbientVideo(walkVideo, document.querySelector('.walk-toggle'), '서울 산책 영상');
+setupAmbientVideo(document.querySelector('#jongno-video'), document.querySelector('.jongno-toggle'), '종로약과 배너 영상');
+const locationLabel = document.querySelector('#walk-location');
+const walkStops = [
+  [0, '경복궁 경회루'], [68/24, '서울 돌담길'], [126/24, '홍대 거리'],
+  [176/24, '서촌 한옥 골목'], [230/24, '한강'], [296/24, '청계천']
+];
+function updateLocation() {
+  let place = walkStops[0][1];
+  for (const [start, name] of walkStops) {
+    if (walkVideo.currentTime < start) break;
+    place = name;
+  }
+  if (locationLabel.textContent !== place) locationLabel.textContent = place;
 }
-walkToggle.addEventListener('click', () => {
-  walkEnabled = walkVideo.paused;
-  updateWalk();
-});
-walkVideo.addEventListener('play', updateWalkControl);
-walkVideo.addEventListener('pause', updateWalkControl);
-new IntersectionObserver(([entry]) => {
-  walkVisible = entry.isIntersecting;
-  updateWalk();
-}).observe(walkVideo);
-document.addEventListener('visibilitychange', updateWalk);
-for (const modal of document.querySelectorAll('dialog')) {
-  new MutationObserver(updateWalk).observe(modal, {attributes: true, attributeFilter: ['open']});
-}
-motionPreference.addEventListener('change', () => {
-  walkEnabled = !motionPreference.matches;
-  updateWalk();
-});
+walkVideo.addEventListener('timeupdate', updateLocation);
+walkVideo.addEventListener('seeked', updateLocation);
+
+const titleObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const title = entry.target;
+    titleObserver.unobserve(title);
+    if (motionPreference.matches) continue;
+    const phrase = title.textContent;
+    const isEnglish = title.lang === 'en';
+    const pace = isEnglish ? 25 : 54;
+    let delay = isEnglish ? 800 : 55;
+    const words = document.createDocumentFragment();
+    title.style.setProperty('--type-pace', pace + 'ms');
+    if (title.matches('h1,h2')) title.setAttribute('aria-label', phrase);
+    for (const token of phrase.split(/(\s+)/)) {
+      if (!token.trim()) {
+        words.append(token);
+        continue;
+      }
+      const word = document.createElement('span');
+      word.className = 'type-word';
+      for (const letter of token) {
+        const glyph = document.createElement('span');
+        glyph.className = 'type-letter';
+        glyph.textContent = letter;
+        glyph.style.setProperty('--letter-delay', delay + 'ms');
+        word.append(glyph);
+        delay += pace;
+      }
+      words.append(word);
+    }
+    title.replaceChildren(words);
+    title.classList.add('typing');
+    setTimeout(() => {
+      title.classList.remove('typing');
+      title.textContent = phrase;
+    }, delay + 120);
+  }
+}, {threshold:.15});
+document.querySelectorAll('[data-type]').forEach(title => titleObserver.observe(title));
 
 const backgroundMusic = document.querySelector('#background-music');
 const musicToggle = document.querySelector('#music-toggle');
