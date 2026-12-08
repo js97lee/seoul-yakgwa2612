@@ -381,12 +381,12 @@ closingFilm.addEventListener('keydown', event => {
 const locationLabel = document.querySelector('#walk-location');
 const locationEnglish = document.querySelector('#walk-location-en');
 const walkStops = [
-  {start:0, place:'경복궁 경회루', en:'Gyeonghoeru Pavilion', context:'경회루에서 듣는 추천곡', track:'gate'},
-  {start:68/24, place:'서울 돌담길', en:'Seoul’s Stone Wall Walk', context:'돌담길에서 듣는 추천곡', track:'namsan'},
-  {start:126/24, place:'홍대 거리', en:'Hongdae Street', context:'홍대에서 듣는 추천곡', track:'market'},
-  {start:176/24, place:'서촌 한옥 골목', en:'Seochon Hanok Alley', context:'서촌에서 듣는 추천곡', track:'bukchon'},
-  {start:230/24, place:'한강', en:'Hangang River', context:'한강에서 듣는 추천곡', track:'seouldal'},
-  {start:296/24, place:'청계천', en:'Cheonggyecheon Stream', context:'청계천에서 듣는 추천곡', track:'namsan'}
+  {start:0, place:'경복궁 경회루', en:'Gyeonghoeru Pavilion', context:'경회루, 물결에 남은 울림', track:'gate'},
+  {start:68/24, place:'서울 돌담길', en:'Seoul’s Stone Wall Walk', context:'돌담 따라 한 줄, 한 걸음', track:'namsan'},
+  {start:126/24, place:'홍대 거리', en:'Hongdae Street', context:'홍대 골목, 발끝으로 듣는 장단', track:'market'},
+  {start:176/24, place:'서촌 한옥 골목', en:'Seochon Hanok Alley', context:'서촌 처마 밑, 바람 한 소절', track:'bukchon'},
+  {start:230/24, place:'한강', en:'Hangang River', context:'한강 노을에 길게 머문 선율', track:'seouldal'},
+  {start:296/24, place:'청계천', en:'Cheonggyecheon Stream', context:'청계천 물소리를 닮은 가락', track:'namsan'}
 ];
 const walkHud = document.querySelector('.walk-hud');
 const walkListen = walkHud.querySelector('#walk-listen');
@@ -395,6 +395,7 @@ const walkRecord = walkHud.querySelector('#walk-record');
 const listenText = walkListen.querySelector('span');
 const listenIcon = walkListen.querySelector('use');
 let currentStop = walkStops[0];
+let listeningStop = currentStop;
 let hudTrack = tracks.findIndex(track => track.slug === currentStop.track);
 
 function updateWalkRecommendation() {
@@ -403,8 +404,16 @@ function updateWalkRecommendation() {
   const track = tracks[hudTrack];
   const retry = hudTrack === activeTrack && soundStatus.textContent !== '';
   const action = playing ? '일시정지' : retry ? '다시 듣기' : '듣기';
-  walkContext.textContent = playing ? '지금 듣는 곡' : currentStop.context;
-  walkRecord.textContent = track.shortTitle;
+  const caption = playing ? listeningStop.context : currentStop.context;
+  if (walkContext.textContent !== caption || walkRecord.textContent !== track.shortTitle) {
+    walkContext.textContent = caption;
+    walkRecord.textContent = track.shortTitle;
+    if (!motionPreference.matches) {
+      for (const line of [walkContext, walkRecord]) {
+        line.animate([{opacity:.4, transform:'translateY(3px)'}, {opacity:1, transform:'translateY(0)'}], {duration:220, easing:'ease-out'});
+      }
+    }
+  }
   listenText.textContent = action;
   listenIcon.setAttribute('href', playing ? '#pause' : '#play');
   walkListen.setAttribute('aria-label', track.record + ' ' + action);
@@ -424,7 +433,12 @@ function updateLocation() {
 }
 walkListen.addEventListener('click', () => toggleTrack(hudTrack));
 walkHud.querySelector('.hud-library').addEventListener('click', () => selectTrack(hudTrack));
-for (const event of ['play','pause','ended','error']) audio.addEventListener(event, updateWalkRecommendation);
+audio.addEventListener('play', () => {
+  const slug = tracks[activeTrack].slug;
+  listeningStop = currentStop.track === slug ? currentStop : walkStops.find(stop => stop.track === slug) || currentStop;
+  updateWalkRecommendation();
+});
+for (const event of ['pause','ended','error']) audio.addEventListener(event, updateWalkRecommendation);
 walkVideo.addEventListener('timeupdate', updateLocation);
 walkVideo.addEventListener('seeked', updateLocation);
 updateWalkRecommendation();
@@ -484,21 +498,22 @@ let pendingMusicPlay = false;
 try {
   musicEnabled = localStorage.getItem(preferenceKey) !== 'off';
 } catch { /* Local files and private windows can disable storage. */ }
-backgroundMusic.volume = 0.22;
+const normalMusicVolume = 0.22;
+const backingMusicVolume = 0.12;
 
 function updateMusicButton() {
   const enabled = musicEnabled && musicStarted;
   musicToggle.setAttribute('aria-pressed', String(enabled));
   musicToggle.title = enabled ? '배경음악 끄기' : '배경음악 켜기';
 }
-function foregroundAudioActive() {
-  return dialog.open || (!audio.paused && !audio.ended) || (!creatorPlayer.paused && !creatorPlayer.ended);
-}
 function syncBackgroundMusic() {
-  if (!musicEnabled || document.hidden || foregroundAudioActive()) {
+  const videoPlaying = !creatorPlayer.paused && !creatorPlayer.ended;
+  if (!musicEnabled || document.hidden || dialog.open || videoPlaying) {
     backgroundMusic.pause();
     return;
   }
+  const trackPlaying = !audio.paused && !audio.ended && !audio.error;
+  backgroundMusic.volume = trackPlaying ? backingMusicVolume : normalMusicVolume;
   if (!backgroundMusic.paused || pendingMusicPlay) return;
   pendingMusicPlay = true;
   backgroundMusic.play().then(() => {
@@ -520,7 +535,7 @@ musicToggle.addEventListener('click', () => {
   syncBackgroundMusic();
 });
 document.addEventListener('click', event => {
-  if (event.isTrusted && !musicStarted && !musicToggle.contains(event.target)) syncBackgroundMusic();
+  if (event.isTrusted && backgroundMusic.paused && !musicToggle.contains(event.target)) syncBackgroundMusic();
 });
 for (const player of [audio, creatorPlayer]) {
   for (const event of ['play','pause','ended','error']) player.addEventListener(event, syncBackgroundMusic);

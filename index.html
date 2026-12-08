@@ -11,8 +11,8 @@
   <link rel="preload" href="media/walk-poster.webp" as="image" fetchpriority="high">
   <link rel="preload" href="media/busan-dandi-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/nanum-square-neo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=f778277b5324">
-  <script defer src="app.js?v=a79d1bb350aa"></script>
+  <link rel="stylesheet" href="style.css?v=7aa66f98c920">
+  <script defer src="app.js?v=f17515e23f92"></script>
   <script defer src="creator-reel.js?v=69f1fb15f049"></script>
 </head>
 <body>
@@ -71,12 +71,16 @@
         </div>
         <aside class="walk-hud" aria-label="풍경에 어울리는 음악">
           <span class="hud-signal" aria-hidden="true">
-            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M4 11v6m5-12v18m5-15v12m5-17v22m5-15v8"/>
+            <svg viewBox="0 0 28 28" fill="currentColor" focusable="false">
+              <rect x="3" y="8" width="2.2" height="12" rx="1.1"/>
+              <rect x="8" y="4" width="2.2" height="20" rx="1.1"/>
+              <rect x="13" y="6" width="2.2" height="16" rx="1.1"/>
+              <rect x="18" y="2" width="2.2" height="24" rx="1.1"/>
+              <rect x="23" y="7" width="2.2" height="14" rx="1.1"/>
             </svg>
           </span>
           <div class="hud-panel">
-            <p class="hud-context">경회루에서 듣는 추천곡</p>
+            <p class="hud-context">경회루, 물결에 남은 울림</p>
             <p id="walk-record">징 · 풍류</p>
             <div class="hud-actions">
               <button id="walk-listen" type="button" aria-label="징바라 〈풍류〉 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>듣기</span></button>
@@ -89,7 +93,7 @@
     <section id="film" class="film" aria-labelledby="film-title">
       <div class="wrap strip">
         <div class="collection-head"><div class="strip-head"><img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
-        <p class="eyebrow">SEOUL LANDMARK COLLECTION</p><h2 id="film-title" data-reveal>서울 5대 명소</h2></div><p><span class="hover-hint">패키지에 마우스를 올려 서울의 풍경을 만나보세요.</span><span class="tap-hint">패키지를 탭해 서울의 풍경을 만나보세요.</span></p></div>
+        <p class="eyebrow">SEOUL LANDMARK COLLECTION</p><h2 id="film-title" data-reveal>서울 5대 명소와 함께</h2></div><p><span class="hover-hint">패키지에 마우스를 올려 서울의 풍경을 만나보세요.</span><span class="tap-hint">패키지를 탭해 서울의 풍경을 만나보세요.</span></p></div>
         <div class="package-grid">
           <article class="landmark-card" style="--tint:#f8e9e2">
             <button type="button" class="landmark-flip" data-landmark="gwanghwamun" aria-label="광화문 실제 사진" aria-pressed="false">
@@ -169,6 +173,24 @@
         </div>
       </div>
     </section>
+    <section class="hero" id="yakgwa-film" aria-labelledby="movie-title">
+      <video id="hero-video" class="hero-video" muted loop playsinline preload="metadata" poster="media/hero-poster.webp" aria-hidden="true" tabindex="-1" src="media/hero-film.mp4"></video>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
+        <h2 id="movie-title" data-type>해치가 소개하는 서울약과!</h2>
+        <p class="film-subtitle" lang="en" data-reveal>Meet Seoul Yakgwa with Haechi!</p>
+        <p class="hero-copy">꽃약과 한 조각, 국악으로 듣는 서울의 밤.</p>
+        <div class="hero-actions">
+          <button class="cta" data-film="0"><svg aria-hidden="true"><use href="#play"/></svg>필름 감상하기</button>
+          <a class="listen-link" href="#sounds"><svg aria-hidden="true"><use href="#earphones"/></svg>소리 미리 듣기</a>
+        </div>
+      </div>
+      <div class="hero-playback">
+        <div class="film-clock" aria-hidden="true"><span id="hero-time">00:00</span><div class="hero-progress"><i></i></div><span>00:30</span></div>
+        <button id="motion-toggle" class="motion-toggle" aria-label="배경 영상 재생" type="button"><svg aria-hidden="true"><use href="#play"/></svg></button>
+      </div>
+    </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="about-head">
@@ -198,24 +220,6 @@
             <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">04</span><h3>콩비지의 새로운 쓰임</h3><p>대상이 두부를 만들고 남은 콩비지를 약과의 재료로 다시 사용했어요.</p></div>
           </li>
         </ol>
-      </div>
-    </section>
-    <section class="hero" id="yakgwa-film" aria-labelledby="movie-title">
-      <video id="hero-video" class="hero-video" muted loop playsinline preload="metadata" poster="media/hero-poster.webp" aria-hidden="true" tabindex="-1" src="media/hero-film.mp4"></video>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="wrap hero-content">
-        <img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
-        <h2 id="movie-title" data-type>해치가 소개하는 서울약과!</h2>
-        <p class="film-subtitle" lang="en" data-reveal>Meet Seoul Yakgwa with Haechi!</p>
-        <p class="hero-copy">꽃약과 한 조각, 국악으로 듣는 서울의 밤.</p>
-        <div class="hero-actions">
-          <button class="cta" data-film="0"><svg aria-hidden="true"><use href="#play"/></svg>필름 감상하기</button>
-          <a class="listen-link" href="#sounds"><svg aria-hidden="true"><use href="#earphones"/></svg>소리 미리 듣기</a>
-        </div>
-      </div>
-      <div class="hero-playback">
-        <div class="film-clock" aria-hidden="true"><span id="hero-time">00:00</span><div class="hero-progress"><i></i></div><span>00:30</span></div>
-        <button id="motion-toggle" class="motion-toggle" aria-label="배경 영상 재생" type="button"><svg aria-hidden="true"><use href="#play"/></svg></button>
       </div>
     </section>
     <section class="creators" id="creators" aria-labelledby="creators-title">
