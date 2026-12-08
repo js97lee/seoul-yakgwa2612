@@ -8,11 +8,18 @@
   <meta name="description" content="서울 산책 영상과 꽃약과 패키지에 담긴 서울 5대 명소, 다섯 가지 국악 연주를 만나보세요.">
   <link rel="license" href="media/CREDITS.txt">
   <link rel="icon" href="media/flower.svg" type="image/svg+xml">
+  <script>
+    if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('eyewear-enter');
+      window.setTimeout(() => document.documentElement.classList.remove('eyewear-enter'), 6500);
+    }
+  </script>
   <link rel="preload" href="media/walk-poster.webp" as="image" fetchpriority="high">
   <link rel="preload" href="media/busan-dandi-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/nanum-square-neo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=58e83aeac764">
-  <script defer src="app.js?v=f17515e23f92"></script>
+  <link rel="stylesheet" href="style.css?v=3a603421167e">
+  <script defer src="app.js?v=2c88b86dbffc"></script>
+  <script defer src="eyewear-intro.js?v=d8ce10e960b5"></script>
   <script defer src="creator-reel.js?v=69f1fb15f049"></script>
 </head>
 <body>
@@ -61,13 +68,18 @@
         <img class="walk-art walk-art-right" src="media/seoul-tower-art.webp" alt="" width="260" height="155">
       </div>
       <div class="walk-frame">
-        <div class="walk-optics">
-          <div class="walk-screen">
-            <video id="walk-video" src="media/walk.mp4" poster="media/walk-poster.webp" muted loop playsinline preload="metadata" aria-label="경회루에서 청계천까지, 여섯 장면으로 떠나는 서울 산책"></video>
-            <div class="walk-tint"></div>
-            <p class="walk-place"><span id="walk-location">경복궁 경회루</span><span id="walk-location-en" lang="en">Gyeonghoeru Pavilion</span></p>
+        <div class="eyewear-stage">
+          <div class="walk-optics">
+            <div class="walk-screen">
+              <video id="walk-video" src="media/walk.mp4" poster="media/walk-poster.webp" muted loop playsinline preload="metadata" aria-label="경회루에서 청계천까지, 여섯 장면으로 떠나는 서울 산책"></video>
+              <div class="walk-tint"></div>
+              <p class="walk-place"><span id="walk-location">경복궁 경회루</span><span id="walk-location-en" lang="en">Gyeonghoeru Pavilion</span></p>
+            </div>
+            <button class="walk-toggle motion-toggle" type="button" aria-label="서울 산책 영상 재생"><svg aria-hidden="true"><use href="#play"/></svg></button>
           </div>
-          <button class="walk-toggle motion-toggle" type="button" aria-label="서울 산책 영상 재생"><svg aria-hidden="true"><use href="#play"/></svg></button>
+          <div class="eyewear-intro" aria-hidden="true">
+            <div class="eyewear-object"><canvas width="736" height="308"></canvas></div>
+          </div>
         </div>
         <aside class="walk-hud" aria-label="풍경에 어울리는 음악">
           <span class="hud-signal" aria-hidden="true">
@@ -93,7 +105,21 @@
     <section id="film" class="film" aria-labelledby="film-title">
       <div class="wrap strip">
         <div class="collection-head"><div class="strip-head"><img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
-        <p class="eyebrow">SEOUL LANDMARK COLLECTION</p><h2 id="film-title" data-reveal>서울 5대 명소와 함께</h2></div><p><span class="hover-hint">패키지에 마우스를 올려 서울의 풍경을 만나보세요.</span><span class="tap-hint">패키지를 탭해 서울의 풍경을 만나보세요.</span></p></div>
+        <p class="eyebrow">SEOUL LANDMARK COLLECTION</p><h2 id="film-title" data-reveal>서울 5대 명소와 함께</h2></div><p>패키지를 고르면 서울의 풍경이 열려요.<br>그곳에 어울리는 국악도 함께 들어보세요.</p></div>
+        <div class="eyewear-feature">
+          <figure class="eyewear-portrait">
+            <img src="media/eyewear-look.webp" alt="검은 GGS002 01 아이웨어를 착용한 모델" width="800" height="800" loading="lazy">
+            <figcaption><span>삼성 · 젠틀몬스터</span>인텔리전트 아이웨어 <b lang="en">GGS002 01</b></figcaption>
+          </figure>
+          <div class="eyewear-soundscape">
+            <img class="soundscape-photo" src="media/landmarks/gwanghwamun.webp" alt="" width="800" height="900" loading="lazy">
+            <div class="soundscape-copy">
+              <p class="eyebrow" lang="en">SEOUL SOUND WALK</p>
+              <h3><span class="soundscape-sight">눈앞에는 광화문,</span><span class="soundscape-sound">귓가에는 징의 여운.</span></h3>
+              <button class="soundscape-play" type="button" data-landmark-listen="gate" aria-label="광화문 추천곡 징 · 풍류 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>징 · 풍류</span></button>
+            </div>
+          </div>
+        </div>
         <div class="package-grid">
           <article class="landmark-card" style="--tint:#f8e9e2">
             <button type="button" class="landmark-flip" data-landmark="gwanghwamun" aria-label="광화문 실제 사진" aria-pressed="false">
@@ -109,6 +135,7 @@
                 </span>
               </span>
             </button>
+            <button class="landmark-listen" type="button" data-landmark-listen="gate" data-sound-caption="징의 여운" aria-label="광화문 추천곡 징 · 풍류 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>징 · 풍류</span></button>
           </article>
           <article class="landmark-card" style="--tint:#e8f1ec">
             <button type="button" class="landmark-flip" data-landmark="namsan-trail" aria-label="남산 하늘숲길 실제 사진" aria-pressed="false">
@@ -124,6 +151,7 @@
                 </span>
               </span>
             </button>
+            <button class="landmark-listen" type="button" data-landmark-listen="namsan" data-sound-caption="가야금 한 줄" aria-label="남산 하늘숲길 추천곡 가야금 · 아리랑 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>가야금 · 아리랑</span></button>
           </article>
           <article class="landmark-card" style="--tint:#eee8f4">
             <button type="button" class="landmark-flip" data-landmark="ddp" aria-label="동대문디자인플라자 실제 사진" aria-pressed="false">
@@ -139,6 +167,7 @@
                 </span>
               </span>
             </button>
+            <button class="landmark-listen" type="button" data-landmark-listen="market" data-sound-caption="장구의 장단" aria-label="동대문디자인플라자 추천곡 장구 · 굿거리 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>장구 · 굿거리</span></button>
           </article>
           <article class="landmark-card" style="--tint:#f7ebdb">
             <button type="button" class="landmark-flip" data-landmark="bukchon" aria-label="북촌한옥마을 실제 사진" aria-pressed="false">
@@ -154,6 +183,7 @@
                 </span>
               </span>
             </button>
+            <button class="landmark-listen" type="button" data-landmark-listen="bukchon" data-sound-caption="대금의 숨결" aria-label="북촌한옥마을 추천곡 대금 · 세령산 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>대금 · 세령산</span></button>
           </article>
           <article class="landmark-card" style="--tint:#e3f0f6">
             <button type="button" class="landmark-flip" data-landmark="seouldal" aria-label="여의도 서울달 실제 사진" aria-pressed="false">
@@ -169,6 +199,7 @@
                 </span>
               </span>
             </button>
+            <button class="landmark-listen" type="button" data-landmark-listen="seouldal" data-sound-caption="해금의 가락" aria-label="여의도 서울달 추천곡 해금 · 한강수타령 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>해금 · 한강수타령</span></button>
           </article>
         </div>
       </div>

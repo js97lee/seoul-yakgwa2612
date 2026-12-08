@@ -139,3 +139,7 @@ https://jongno-yakgwa.netlify.app/
 음악 썸네일의 꽃약과
 종로약과 제품 이미지(original.png)를 사용했습니다. 다섯 배경은 이 페이지에서 그라데이션과 노이즈로 구성했습니다.
 https://jongno-yakgwa.netlify.app/original.png
+
+아이웨어
+명소 섹션의 GGS002 01 착용 사진은 젠틀몬스터 공식 제품 사진입니다. 첫 화면의 안경은 이 페이지용으로 제작한 3D 콘셉트 렌더입니다.
+https://www.gentlemonster.com/kr/ko/item/S11005581/ggs00201

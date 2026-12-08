@@ -58,6 +58,8 @@ const waveform = document.querySelector('.waveform');
 const trackButtons = [...document.querySelectorAll('[data-track]')];
 const soundStatus = document.querySelector('#sound-status');
 let activeTrack = 0;
+let requestedCaption = '';
+const landmarkPlayers = [...document.querySelectorAll('[data-landmark-listen]')];
 
 function clock(seconds) {
   const whole = Math.floor(seconds || 0);
@@ -89,6 +91,13 @@ function updatePlayback() {
     const action = selected && playing ? '일시정지' : '듣기';
     button.setAttribute('aria-label', tracks[i].name + ' ' + action);
   });
+  for (const button of landmarkPlayers) {
+    const current = playing && !audio.error && button.dataset.landmarkListen === tracks[activeTrack].slug;
+    button.setAttribute('aria-pressed', String(current));
+    button.querySelector('use').setAttribute('href', current ? '#pause' : '#play');
+    const label = button.getAttribute('aria-label').replace(/ (듣기|일시정지)$/, '');
+    button.setAttribute('aria-label', label + (current ? ' 일시정지' : ' 듣기'));
+  }
 }
 function playAudio() {
   soundStatus.textContent = '';
@@ -115,7 +124,8 @@ function selectTrack(index) {
   updateProgress();
   updatePlayback();
 }
-function toggleTrack(index) {
+function toggleTrack(index, caption = '') {
+  requestedCaption = (index === activeTrack && !audio.paused && !audio.ended) ? '' : caption;
   if (index === activeTrack) { toggleAudio(); return; }
   selectTrack(index);
   playAudio();
@@ -125,7 +135,7 @@ toggle.addEventListener('click', toggleAudio);
 seek.addEventListener('input', () => {
   if (Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(seek.value) / 100;
 });
-['play','pause','ended'].forEach(evt => audio.addEventListener(evt, updatePlayback));
+['play','pause','ended','error'].forEach(evt => audio.addEventListener(evt, updatePlayback));
 ['loadedmetadata','timeupdate','ended'].forEach(evt => audio.addEventListener(evt, updateProgress));
 drawWave();
 updateProgress();
@@ -264,6 +274,9 @@ dialog.querySelectorAll('[data-jump]').forEach(button => {
 });
 
 const landmarkCards = document.querySelectorAll('.landmark-card');
+const featuredPlace = document.querySelector('.eyewear-soundscape');
+const featuredPhoto = featuredPlace.querySelector('img');
+const featuredButton = featuredPlace.querySelector('button');
 const revealCards = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.isIntersecting) {
@@ -279,7 +292,31 @@ landmarkCards.forEach((article, index) => {
   const card = article.querySelector('.landmark-flip');
   const front = card.querySelector('.card-package');
   const back = card.querySelector('.card-place');
+  const listen = article.querySelector('.landmark-listen');
+  const trackIndex = tracks.findIndex(track => track.slug === listen.dataset.landmarkListen);
+  const place = front.querySelector('strong').textContent;
+  const sound = listen.dataset.soundCaption;
   let pinned = false;
+
+  function featurePlace() {
+    const src = back.querySelector('img').getAttribute('src');
+    if (featuredPhoto.getAttribute('src') !== src) {
+      featuredPhoto.src = src;
+      if (!motionPreference.matches) featuredPhoto.animate([{opacity:.45}, {opacity:1}], {duration:350});
+    }
+    featuredPlace.querySelector('.soundscape-sight').textContent = '눈앞에는 ' + place + ',';
+    featuredPlace.querySelector('.soundscape-sound').textContent = '귓가에는 ' + sound + '.';
+    featuredButton.dataset.landmarkListen = listen.dataset.landmarkListen;
+    featuredButton.querySelector('span').textContent = tracks[trackIndex].shortTitle;
+    featuredButton.setAttribute('aria-label', listen.getAttribute('aria-label'));
+    updatePlayback();
+  }
+  listen.addEventListener('click', () => {
+    pinned = true;
+    showPhoto(true);
+    featurePlace();
+    toggleTrack(trackIndex, place + ', ' + sound);
+  });
 
   function showPhoto(show) {
     card.setAttribute('aria-pressed', String(show));
@@ -296,14 +333,20 @@ landmarkCards.forEach((article, index) => {
   card.addEventListener('click', () => {
     pinned = !pinned;
     showPhoto(pinned);
+    if (pinned) featurePlace();
   });
+});
+featuredButton.addEventListener('click', () => {
+  const listen = document.querySelector('.landmark-listen[data-landmark-listen="' + featuredButton.dataset.landmarkListen + '"]');
+  listen.click();
 });
 
 function setupAmbientVideo(video, button, label) {
   let enabled = !motionPreference.matches;
   let visible = false;
   function sync() {
-    if (enabled && visible && !document.hidden && !dialog.open) {
+    const entering = video.id === 'walk-video' && document.documentElement.classList.contains('eyewear-enter');
+    if (enabled && visible && !entering && !document.hidden && !dialog.open) {
       video.play().catch(() => {});
     } else {
       video.pause();
@@ -312,6 +355,12 @@ function setupAmbientVideo(video, button, label) {
   function updateButton() {
     button.setAttribute('aria-label', label + (video.paused ? ' 재생' : ' 일시정지'));
     button.querySelector('use').setAttribute('href', video.paused ? '#play' : '#pause');
+  }
+  if (video.id === 'walk-video' && document.documentElement.classList.contains('eyewear-enter')) {
+    const intro = new MutationObserver(() => {
+      if (!document.documentElement.classList.contains('eyewear-enter')) { intro.disconnect(); sync(); }
+    });
+    intro.observe(document.documentElement, {attributes:true, attributeFilter:['class']});
   }
   button.addEventListener('click', () => {
     enabled = video.paused;
@@ -435,7 +484,9 @@ walkListen.addEventListener('click', () => toggleTrack(hudTrack));
 walkHud.querySelector('.hud-library').addEventListener('click', () => selectTrack(hudTrack));
 audio.addEventListener('play', () => {
   const slug = tracks[activeTrack].slug;
-  listeningStop = currentStop.track === slug ? currentStop : walkStops.find(stop => stop.track === slug) || currentStop;
+  const stop = currentStop.track === slug ? currentStop : walkStops.find(stop => stop.track === slug) || currentStop;
+  listeningStop = requestedCaption ? {context:requestedCaption} : stop;
+  requestedCaption = '';
   updateWalkRecommendation();
 });
 for (const event of ['pause','ended','error']) audio.addEventListener(event, updateWalkRecommendation);
