@@ -11,8 +11,9 @@
   <link rel="preload" href="media/walk-poster.webp" as="image" fetchpriority="high">
   <link rel="preload" href="media/busan-dandi-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/nanum-square-neo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=ae845df0845e">
+  <link rel="stylesheet" href="style.css?v=f958dff0d729">
   <script defer src="app.js?v=0c07290519bf"></script>
+  <script defer src="seoul-views.js?v=c777910d56a7"></script>
   <script defer src="creator-reel.js?v=a4920bfe7317"></script>
 </head>
 <body>
@@ -222,24 +223,78 @@
           <li class="value-card">
             <img src="media/ingredients/protein.webp" alt="" width="640" height="640" loading="lazy">
             <svg class="value-icon" aria-hidden="true"><use href="#bean"/></svg>
-            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">01</span><h3>콩 단백질을 담아</h3><p>꽃무늬 약과 한 조각에 콩에서 온 식물성 단백질과 식이섬유를 담았어요.</p></div>
+            <div class="value-copy"><span class="value-number" aria-hidden="true">01</span><h3>콩 단백질을 담아</h3><p>꽃무늬 약과 한 조각에 콩에서 온 식물성 단백질과 식이섬유를 담았어요.</p></div>
           </li>
           <li class="value-card">
             <img src="media/ingredients/baked.webp" alt="" width="640" height="640" loading="lazy">
             <svg class="value-icon" aria-hidden="true"><use href="#oven"/></svg>
-            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">02</span><h3>오븐에서 구운 약과</h3><p>꽃 모양으로 빚은 반죽을 오븐에 구워 담백하고 바삭한 식감을 살렸어요.</p></div>
+            <div class="value-copy"><span class="value-number" aria-hidden="true">02</span><h3>오븐에서 구운 약과</h3><p>꽃 모양으로 빚은 반죽을 오븐에 구워 담백하고 바삭한 식감을 살렸어요.</p></div>
           </li>
           <li class="value-card">
             <img src="media/ingredients/allulose.webp" alt="" width="640" height="640" loading="lazy">
             <svg class="value-icon" aria-hidden="true"><use href="#drop"/></svg>
-            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">03</span><h3>알룰로스의 달콤함</h3><p>약과 반죽에 알룰로스를 더해 은은한 단맛을 냈어요.</p></div>
+            <div class="value-copy"><span class="value-number" aria-hidden="true">03</span><h3>알룰로스의 달콤함</h3><p>약과 반죽에 알룰로스를 더해 은은한 단맛을 냈어요.</p></div>
           </li>
           <li class="value-card">
             <img src="media/ingredients/soy.webp" alt="" width="640" height="640" loading="lazy">
             <svg class="value-icon" aria-hidden="true"><use href="#mortar"/></svg>
-            <div class="value-copy" data-reveal><span class="value-number" aria-hidden="true">04</span><h3>콩비지의 새로운 쓰임</h3><p>대상이 두부를 만들고 남은 콩비지를 약과의 재료로 다시 사용했어요.</p></div>
+            <div class="value-copy"><span class="value-number" aria-hidden="true">04</span><h3>콩비지의 새로운 쓰임</h3><p>대상이 두부를 만들고 남은 콩비지를 약과의 재료로 다시 사용했어요.</p></div>
           </li>
         </ol>
+      </div>
+    </section>
+    <section class="seoul-views" id="seoul-views" aria-labelledby="views-heading">
+      <div class="wrap">
+        <header class="views-heading">
+          <div><img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
+            <p class="eyebrow" lang="en">SEOUL IN DEPTH</p>
+            <h2 id="views-heading">서울 5경, 풍경 속으로</h2>
+          </div>
+          <p class="view-hint" id="view-hint">장소를 골라 서울의 풍경을 둘러보세요.</p>
+        </header>
+        <div class="views-layout">
+          <div class="place-stage">
+            <div class="place-viewport" id="place-viewport" role="group" aria-label="광화문 풍경" aria-describedby="view-hint">
+              <img class="place-poster" src="media/landmarks/gwanghwamun.webp" alt="눈 쌓인 해치 석상과 조명을 받은 광화문" loading="lazy" width="1080" height="810">
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <div class="view-caption" aria-live="polite" aria-atomic="true">
+              <h3>광화문</h3><p>눈 내리는 밤, 해치 너머로 광화문의 처마가 겹쳐 보여요.</p>
+            </div>
+            <div class="view-tools" aria-label="풍경 시점 조절" role="group" hidden>
+              <button type="button" data-zoom="-1" aria-label="축소" title="축소">−</button>
+              <button type="button" data-zoom="1" aria-label="확대" title="확대">+</button>
+              <button class="view-reset" type="button">시점 초기화</button>
+            </div>
+          </div>
+          <div class="view-places" role="group" aria-label="서울 5경 장소 선택">
+            <button type="button" class="view-place" data-place="gwanghwamun" data-caption="눈 내리는 밤, 해치 너머로 광화문의 처마가 겹쳐 보여요." data-photo-alt="눈 쌓인 해치 석상과 조명을 받은 광화문" aria-pressed="true" aria-controls="place-viewport">
+              <img src="media/landmarks/gwanghwamun.webp" loading="lazy" alt="" width="80" height="64">
+              <span><strong>광화문</strong><small lang="en">Gwanghwamun</small></span>
+              <span class="place-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="view-place" data-place="namsan-trail" data-caption="나무 사이를 잇는 데크 너머로 가을 햇살이 비쳐요." data-photo-alt="단풍나무 사이로 이어지는 산책 데크와 걷는 사람들" aria-pressed="false" aria-controls="place-viewport">
+              <img src="media/landmarks/namsan-trail.webp" loading="lazy" alt="" width="80" height="64">
+              <span><strong>남산 하늘숲길</strong><small lang="en">Namsan Forest Trail</small></span>
+              <span class="place-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="view-place" data-place="ddp" data-caption="위에서 내려다보면 은빛 지붕의 곡선이 한눈에 들어와요." data-photo-alt="도심 건물 사이로 펼쳐진 동대문디자인플라자의 은빛 지붕" aria-pressed="false" aria-controls="place-viewport">
+              <img src="media/landmarks/ddp.webp" loading="lazy" alt="" width="80" height="64">
+              <span><strong>동대문디자인플라자</strong><small lang="en">Dongdaemun Design Plaza</small></span>
+              <span class="place-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="view-place" data-place="bukchon" data-caption="골목을 따라 늘어선 기와지붕 사이로 서울 하늘이 열려요." data-photo-alt="햇빛이 비치는 한옥 골목과 겹겹이 이어진 기와지붕" aria-pressed="false" aria-controls="place-viewport">
+              <img src="media/landmarks/bukchon.webp" loading="lazy" alt="" width="80" height="64">
+              <span><strong>북촌한옥마을</strong><small lang="en">Bukchon Hanok Village</small></span>
+              <span class="place-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="view-place" data-place="seouldal" data-caption="불 밝힌 여의도 위로 노란 서울달이 떠 있어요." data-photo-alt="여의도 밤하늘에 떠 있는 노란 서울달 기구" aria-pressed="false" aria-controls="place-viewport">
+              <img src="media/landmarks/seouldal.webp" loading="lazy" alt="" width="80" height="64">
+              <span><strong>여의도 서울달</strong><small lang="en">Seoul Moon, Yeouido</small></span>
+              <span class="place-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
     <section class="creators" id="creators" aria-labelledby="creators-title">

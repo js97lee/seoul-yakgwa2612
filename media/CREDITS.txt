@@ -147,3 +147,8 @@ https://www.gentlemonster.com/kr/ko/item/S11005581/ggs00201
 서울을 듣는 다섯 장면
 가야금 편곡·연주: 가야금사빠 | Luv GAYAGEUM. 원본 YouTube 영상의 곡별 챕터를 연결했습니다.
 https://www.youtube.com/watch?v=dCHg-miRk34
+
+서울 5경 입체 풍경
+앞서 기재한 서울 5대 명소 실사진을 사용했습니다. 각 사진의 상대 깊이는 Depth Anything V2 Small로 추정했습니다.
+https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf
+Three.js r180 (MIT). 배포본의 라이선스는 vendor/three-0.180.0/LICENSE에 수록했습니다.
