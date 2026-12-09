@@ -8,18 +8,11 @@
   <meta name="description" content="서울 산책 영상과 꽃약과 패키지에 담긴 서울 5대 명소, 다섯 가지 국악 연주를 만나보세요.">
   <link rel="license" href="media/CREDITS.txt">
   <link rel="icon" href="media/flower.svg" type="image/svg+xml">
-  <script>
-    if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('eyewear-enter');
-      window.setTimeout(() => document.documentElement.classList.remove('eyewear-enter'), 6500);
-    }
-  </script>
   <link rel="preload" href="media/walk-poster.webp" as="image" fetchpriority="high">
   <link rel="preload" href="media/busan-dandi-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/nanum-square-neo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3a603421167e">
-  <script defer src="app.js?v=2c88b86dbffc"></script>
-  <script defer src="eyewear-intro.js?v=d8ce10e960b5"></script>
+  <link rel="stylesheet" href="style.css?v=0fff26b36c05">
+  <script defer src="app.js?v=084e4c85d9ba"></script>
   <script defer src="creator-reel.js?v=69f1fb15f049"></script>
 </head>
 <body>
@@ -68,20 +61,15 @@
         <img class="walk-art walk-art-right" src="media/seoul-tower-art.webp" alt="" width="260" height="155">
       </div>
       <div class="walk-frame">
-        <div class="eyewear-stage">
-          <div class="walk-optics">
-            <div class="walk-screen">
-              <video id="walk-video" src="media/walk.mp4" poster="media/walk-poster.webp" muted loop playsinline preload="metadata" aria-label="경회루에서 청계천까지, 여섯 장면으로 떠나는 서울 산책"></video>
-              <div class="walk-tint"></div>
-              <p class="walk-place"><span id="walk-location">경복궁 경회루</span><span id="walk-location-en" lang="en">Gyeonghoeru Pavilion</span></p>
-            </div>
-            <button class="walk-toggle motion-toggle" type="button" aria-label="서울 산책 영상 재생"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <div class="walk-optics">
+          <div class="walk-screen">
+            <video id="walk-video" src="media/walk.mp4" poster="media/walk-poster.webp" muted loop playsinline preload="metadata" aria-label="경회루에서 청계천까지, 여섯 장면으로 떠나는 서울 산책"></video>
+            <div class="walk-tint"></div>
+            <p class="walk-place"><span id="walk-location">경복궁 경회루</span><span id="walk-location-en" lang="en">Gyeonghoeru Pavilion</span></p>
           </div>
-          <div class="eyewear-intro" aria-hidden="true">
-            <div class="eyewear-object"><canvas width="736" height="308"></canvas></div>
-          </div>
+          <button class="walk-toggle motion-toggle" type="button" aria-label="서울 산책 영상 재생"><svg aria-hidden="true"><use href="#play"/></svg></button>
         </div>
-        <aside class="walk-hud" aria-label="풍경에 어울리는 음악">
+        <aside class="walk-hud" aria-label="서울 산책 장소와 추천곡">
           <span class="hud-signal" aria-hidden="true">
             <svg viewBox="0 0 28 28" fill="currentColor" focusable="false">
               <rect x="3" y="8" width="2.2" height="12" rx="1.1"/>
@@ -92,8 +80,9 @@
             </svg>
           </span>
           <div class="hud-panel">
-            <p class="hud-context">경회루, 물결에 남은 울림</p>
-            <p id="walk-record">징 · 풍류</p>
+            <p class="hud-context">한국의 궁궐 풍경은 어때요?</p>
+            <p class="hud-description">경복궁 연못에 경회루의 처마가 비쳐요.</p>
+            <p class="hud-track"><span class="hud-track-label">추천곡</span> <span id="walk-record">징 · 풍류</span></p>
             <div class="hud-actions">
               <button id="walk-listen" type="button" aria-label="징바라 〈풍류〉 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>듣기</span></button>
               <a href="#sounds" class="hud-library">다섯 곡 보기</a>

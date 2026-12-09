@@ -58,7 +58,6 @@ const waveform = document.querySelector('.waveform');
 const trackButtons = [...document.querySelectorAll('[data-track]')];
 const soundStatus = document.querySelector('#sound-status');
 let activeTrack = 0;
-let requestedCaption = '';
 const landmarkPlayers = [...document.querySelectorAll('[data-landmark-listen]')];
 
 function clock(seconds) {
@@ -124,8 +123,7 @@ function selectTrack(index) {
   updateProgress();
   updatePlayback();
 }
-function toggleTrack(index, caption = '') {
-  requestedCaption = (index === activeTrack && !audio.paused && !audio.ended) ? '' : caption;
+function toggleTrack(index) {
   if (index === activeTrack) { toggleAudio(); return; }
   selectTrack(index);
   playAudio();
@@ -315,7 +313,7 @@ landmarkCards.forEach((article, index) => {
     pinned = true;
     showPhoto(true);
     featurePlace();
-    toggleTrack(trackIndex, place + ', ' + sound);
+    toggleTrack(trackIndex);
   });
 
   function showPhoto(show) {
@@ -345,8 +343,7 @@ function setupAmbientVideo(video, button, label) {
   let enabled = !motionPreference.matches;
   let visible = false;
   function sync() {
-    const entering = video.id === 'walk-video' && document.documentElement.classList.contains('eyewear-enter');
-    if (enabled && visible && !entering && !document.hidden && !dialog.open) {
+    if (enabled && visible && !document.hidden && !dialog.open) {
       video.play().catch(() => {});
     } else {
       video.pause();
@@ -355,12 +352,6 @@ function setupAmbientVideo(video, button, label) {
   function updateButton() {
     button.setAttribute('aria-label', label + (video.paused ? ' 재생' : ' 일시정지'));
     button.querySelector('use').setAttribute('href', video.paused ? '#play' : '#pause');
-  }
-  if (video.id === 'walk-video' && document.documentElement.classList.contains('eyewear-enter')) {
-    const intro = new MutationObserver(() => {
-      if (!document.documentElement.classList.contains('eyewear-enter')) { intro.disconnect(); sync(); }
-    });
-    intro.observe(document.documentElement, {attributes:true, attributeFilter:['class']});
   }
   button.addEventListener('click', () => {
     enabled = video.paused;
@@ -430,21 +421,40 @@ closingFilm.addEventListener('keydown', event => {
 const locationLabel = document.querySelector('#walk-location');
 const locationEnglish = document.querySelector('#walk-location-en');
 const walkStops = [
-  {start:0, place:'경복궁 경회루', en:'Gyeonghoeru Pavilion', context:'경회루, 물결에 남은 울림', track:'gate'},
-  {start:68/24, place:'서울 돌담길', en:'Seoul’s Stone Wall Walk', context:'돌담 따라 한 줄, 한 걸음', track:'namsan'},
-  {start:126/24, place:'홍대 거리', en:'Hongdae Street', context:'홍대 골목, 발끝으로 듣는 장단', track:'market'},
-  {start:176/24, place:'서촌 한옥 골목', en:'Seochon Hanok Alley', context:'서촌 처마 밑, 바람 한 소절', track:'bukchon'},
-  {start:230/24, place:'한강', en:'Hangang River', context:'한강 노을에 길게 머문 선율', track:'seouldal'},
-  {start:296/24, place:'청계천', en:'Cheonggyecheon Stream', context:'청계천 물소리를 닮은 가락', track:'namsan'}
+  {
+    start:0, place:'경복궁 경회루', en:'Gyeonghoeru Pavilion', track:'gate',
+    question:'한국의 궁궐 풍경은 어때요?', description:'경복궁 연못에 경회루의 처마가 비쳐요.'
+  },
+  {
+    start:68/24, place:'서울 돌담길', en:'Seoul’s Stone Wall Walk', track:'namsan',
+    question:'서울 돌담길 산책은 어때요?', description:'길게 뻗은 돌담을 따라 가로수가 그늘을 드리워요.'
+  },
+  {
+    start:126/24, place:'홍대 거리', en:'Hongdae Street', track:'market',
+    question:'오늘은 홍대 거리 어때요?', description:'작은 가게들이 모인 골목이 오가는 사람들로 북적여요.'
+  },
+  {
+    start:176/24, place:'서촌 한옥 골목', en:'Seochon Hanok Alley', track:'bukchon',
+    question:'서촌 한옥 골목은 어때요?', description:'좁은 골목을 돌면 낮은 기와지붕과 나무 대문이 나타나요.'
+  },
+  {
+    start:230/24, place:'한강', en:'Hangang River', track:'seouldal',
+    question:'해 질 녘 한강은 어때요?', description:'강 너머로 노을이 번지고 다리 위로 불빛이 이어져요.'
+  },
+  {
+    start:296/24, place:'청계천', en:'Cheonggyecheon Stream', track:'namsan',
+    question:'밤의 청계천은 어때요?', description:'빌딩 사이로 흐르는 물길 옆에 산책로가 나 있어요.'
+  }
 ];
 const walkHud = document.querySelector('.walk-hud');
 const walkListen = walkHud.querySelector('#walk-listen');
 const walkContext = walkHud.querySelector('.hud-context');
+const walkDescription = walkHud.querySelector('.hud-description');
+const walkTrackLabel = walkHud.querySelector('.hud-track-label');
 const walkRecord = walkHud.querySelector('#walk-record');
 const listenText = walkListen.querySelector('span');
 const listenIcon = walkListen.querySelector('use');
 let currentStop = walkStops[0];
-let listeningStop = currentStop;
 let hudTrack = tracks.findIndex(track => track.slug === currentStop.track);
 
 function updateWalkRecommendation() {
@@ -453,16 +463,17 @@ function updateWalkRecommendation() {
   const track = tracks[hudTrack];
   const retry = hudTrack === activeTrack && soundStatus.textContent !== '';
   const action = playing ? '일시정지' : retry ? '다시 듣기' : '듣기';
-  const caption = playing ? listeningStop.context : currentStop.context;
-  if (walkContext.textContent !== caption || walkRecord.textContent !== track.shortTitle) {
-    walkContext.textContent = caption;
-    walkRecord.textContent = track.shortTitle;
+  if (walkContext.textContent !== currentStop.question) {
+    walkContext.textContent = currentStop.question;
+    walkDescription.textContent = currentStop.description;
     if (!motionPreference.matches) {
-      for (const line of [walkContext, walkRecord]) {
+      for (const line of [walkContext, walkDescription]) {
         line.animate([{opacity:.4, transform:'translateY(3px)'}, {opacity:1, transform:'translateY(0)'}], {duration:220, easing:'ease-out'});
       }
     }
   }
+  walkTrackLabel.textContent = playing ? '재생 중' : '추천곡';
+  walkRecord.textContent = track.shortTitle;
   listenText.textContent = action;
   listenIcon.setAttribute('href', playing ? '#pause' : '#play');
   walkListen.setAttribute('aria-label', track.record + ' ' + action);
@@ -482,14 +493,7 @@ function updateLocation() {
 }
 walkListen.addEventListener('click', () => toggleTrack(hudTrack));
 walkHud.querySelector('.hud-library').addEventListener('click', () => selectTrack(hudTrack));
-audio.addEventListener('play', () => {
-  const slug = tracks[activeTrack].slug;
-  const stop = currentStop.track === slug ? currentStop : walkStops.find(stop => stop.track === slug) || currentStop;
-  listeningStop = requestedCaption ? {context:requestedCaption} : stop;
-  requestedCaption = '';
-  updateWalkRecommendation();
-});
-for (const event of ['pause','ended','error']) audio.addEventListener(event, updateWalkRecommendation);
+for (const event of ['play','pause','ended','error']) audio.addEventListener(event, updateWalkRecommendation);
 walkVideo.addEventListener('timeupdate', updateLocation);
 walkVideo.addEventListener('seeked', updateLocation);
 updateWalkRecommendation();
