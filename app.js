@@ -1,141 +1,235 @@
-const tracks = [
-  {
-    "slug": "namsan",
-    "name": "남산, 가야금 한 줄",
-    "en": "NAMSAN",
-    "record": "가야금 〈아리랑 01〉",
-    "shortTitle": "가야금 · 아리랑",
-    "duration": 9.6,
-    "peaks": [ 79, 37, 48, 47, 37, 34, 58, 46, 32, 34, 24, 52, 43, 42, 38, 34, 31, 44, 42, 100, 81, 63, 54, 50, 42, 71, 41, 31, 29, 45, 48, 53, 57, 43, 43, 41, 49, 70, 88, 52, 38, 33, 64, 42, 55, 38, 82, 56, 44, 52, 54, 56, 48, 44, 43, 40, 60, 57, 45, 43, 40, 38, 60, 59, 44, 39, 35, 68, 42, 45, 43, 40, 34, 54, 51, 29
-    ]
-  },
-  {
-    "slug": "market",
-    "name": "장터, 장구의 장단",
-    "en": "WINTER MARKET",
-    "record": "사물장구 〈굿거리 - 유형 1〉",
-    "shortTitle": "장구 · 굿거리",
-    "duration": 9.0,
-    "peaks": [ 99, 56, 45, 100, 54, 41, 33, 25, 28, 58, 52, 47, 63, 33, 26, 25, 22, 65, 91, 53, 40, 32, 24, 85, 83, 52, 40, 32, 26, 90, 72, 49, 38, 31, 26, 92, 65, 49, 95, 63, 48, 38, 30, 26, 42, 54, 52, 63, 48, 30, 27, 24, 24, 91, 69, 90, 47, 36, 50, 62, 43, 48, 71, 50, 38, 78, 85, 68, 67, 47, 33, 25, 20, 16, 14, 12
-    ]
-  },
-  {
-    "slug": "gate",
-    "name": "광화문, 징의 여운",
-    "en": "GWANGHWAMUN",
-    "record": "징바라 〈풍류〉",
-    "shortTitle": "징 · 풍류",
-    "duration": 11.2,
-    "peaks": [ 100, 97, 89, 84, 78, 73, 70, 67, 64, 62, 60, 57, 56, 54, 53, 52, 52, 51, 50, 50, 50, 51, 50, 50, 49, 48, 47, 47, 46, 46, 47, 46, 46, 46, 46, 46, 46, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 46, 46, 45, 44, 44, 42, 42, 40, 40, 39, 38, 38, 37, 36, 35, 35, 34, 33, 32, 32, 31, 30, 30, 29, 28, 28, 26, 21, 16
-    ]
-  },
-  {
-    "slug": "bukchon",
-    "name": "북촌, 대금의 숨결",
-    "en": "BUKCHON",
-    "record": "대금 〈세령산 010〉",
-    "shortTitle": "대금 · 세령산",
-    "duration": 11.11,
-    "peaks": [ 95, 100, 96, 94, 94, 95, 95, 96, 96, 96, 97, 95, 94, 94, 93, 97, 97, 98, 64, 57, 15, 15, 13, 74, 81, 77, 92, 95, 83, 93, 72, 65, 52, 66, 32, 67, 72, 75, 79, 83, 84, 84, 83, 84, 82, 77, 79, 73, 72, 74, 82, 85, 76, 69, 23, 16, 13, 60, 82, 70, 72, 76, 81, 84, 74, 65, 53, 67, 73, 60, 82, 80, 71, 60, 57, 30
-    ]
-  },
-  {
-    "slug": "seouldal",
-    "name": "서울달, 해금의 가락",
-    "en": "SEOULDAL",
-    "record": "해금 〈한강수타령 001〉",
-    "shortTitle": "해금 · 한강수타령",
-    "duration": 10.65,
-    "peaks": [ 67, 98, 100, 83, 78, 70, 58, 52, 58, 68, 72, 59, 59, 68, 84, 94, 94, 83, 71, 79, 69, 56, 58, 53, 75, 83, 78, 55, 33, 32, 54, 38, 35, 38, 30, 22, 23, 54, 62, 57, 45, 57, 65, 58, 50, 37, 73, 78, 77, 39, 37, 57, 49, 39, 46, 79, 83, 90, 48, 51, 69, 77, 68, 58, 45, 45, 48, 49, 54, 61, 73, 61, 37, 22, 15, 12
-    ]
-  }
-];
-const audio = document.querySelector('#sound-player');
+const songVideoId = 'dCHg-miRk34';
+const trackButtons = [...document.querySelectorAll('[data-track]')];
+const tracks = trackButtons.map(button => ({
+  slug: button.dataset.slug,
+  en: button.dataset.locationEn,
+  name: button.querySelector('.track-copy span').textContent,
+  start: Number(button.dataset.start),
+  end: Number(button.dataset.end)
+}));
 const toggle = document.querySelector('#audio-toggle');
 const seek = document.querySelector('#seek');
 const timer = document.querySelector('#timer');
-const waveform = document.querySelector('.waveform');
-const trackButtons = [...document.querySelectorAll('[data-track]')];
-const soundStatus = document.querySelector('#sound-status');
-let activeTrack = 0;
 const landmarkPlayers = [...document.querySelectorAll('[data-landmark-listen]')];
+const songDock = document.querySelector('#song-dock');
+const songFrame = document.querySelector('#song-frame');
+const songMessage = document.querySelector('#song-message');
+let activeTrack = 0;
+let songState = 'idle';
+let songPlayer;
+let songReady = false;
+let songApi;
+let songClock;
+let elapsed = 0;
+let songOpener;
 
 function clock(seconds) {
   const whole = Math.floor(seconds || 0);
   return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
 }
-function drawWave() {
-  waveform.replaceChildren(...tracks[activeTrack].peaks.map(height => {
-    const bar = document.createElement('i');
-    bar.style.height = height + '%';
-    return bar;
-  }));
-}
+
 function updateProgress() {
-  const duration = audio.duration || tracks[activeTrack].duration;
-  const fraction = audio.currentTime / duration;
-  seek.value = fraction * 100;
-  seek.setAttribute('aria-valuetext', clock(audio.currentTime) + ' / ' + clock(duration));
-  timer.textContent = clock(audio.currentTime) + ' / ' + clock(Math.round(duration));
-  [...waveform.children].forEach((bar, i) => bar.classList.toggle('past', i < fraction * waveform.children.length));
+  const track = tracks[activeTrack];
+  const duration = track.end - track.start;
+  const label = clock(elapsed) + ' / ' + clock(duration);
+  seek.value = elapsed * 100 / duration;
+  seek.disabled = !songReady || songState === 'error';
+  seek.setAttribute('aria-valuetext', label);
+  timer.textContent = label;
 }
+
 function updatePlayback() {
-  const playing = !audio.paused && !audio.ended;
+  const playing = songState === 'playing';
   toggle.querySelector('use').setAttribute('href', playing ? '#pause' : '#play');
   toggle.setAttribute('aria-label', tracks[activeTrack].name + (playing ? ' 일시정지' : ' 재생'));
   trackButtons.forEach((button, i) => {
     const selected = i === activeTrack;
     button.classList.toggle('selected', selected);
     button.setAttribute('aria-pressed', String(selected));
-    const action = selected && playing ? '일시정지' : '듣기';
-    button.setAttribute('aria-label', tracks[i].name + ' ' + action);
+    button.setAttribute('aria-label', button.querySelector('strong').textContent + ', ' + tracks[i].name + (selected && playing ? ' 일시정지' : ' 듣기'));
   });
   for (const button of landmarkPlayers) {
-    const current = playing && !audio.error && button.dataset.landmarkListen === tracks[activeTrack].slug;
+    const current = playing && button.dataset.landmarkListen === tracks[activeTrack].slug;
     button.setAttribute('aria-pressed', String(current));
     button.querySelector('use').setAttribute('href', current ? '#pause' : '#play');
     const label = button.getAttribute('aria-label').replace(/ (듣기|일시정지)$/, '');
     button.setAttribute('aria-label', label + (current ? ' 일시정지' : ' 듣기'));
   }
 }
-function playAudio() {
-  soundStatus.textContent = '';
-  if (audio.error) audio.load();
-  audio.play().catch(error => {
-    if (error.name === 'AbortError') return;
-    soundStatus.textContent = '소리를 재생할 수 없습니다. 재생 버튼을 다시 눌러 주세요.';
-    updateWalkRecommendation();
-  });
+
+function setSongState(state, message = '') {
+  songState = state;
+  songMessage.textContent = message;
+  updateProgress();
+  updatePlayback();
+  document.dispatchEvent(new Event('songstatechange'));
 }
-function toggleAudio() {
-  if (audio.paused || audio.ended) playAudio();
-  else audio.pause();
+
+function closeSong() {
+  if (songDock.hidden) return;
+  songDock.hidden = true;
+  clearInterval(songClock);
+  songReady = false;
+  songFrame.replaceChildren();
+  songPlayer?.destroy?.();
+  songPlayer = null;
+  elapsed = 0;
+  setSongState('idle');
 }
+
 function selectTrack(index) {
   if (index === activeTrack) return;
+  closeSong();
   activeTrack = index;
   const track = tracks[index];
   document.querySelector('.sound-stage').dataset.cover = track.slug;
   document.querySelector('#scene-en').textContent = track.en;
   document.querySelector('#scene-title').textContent = track.name;
-  audio.src = 'media/' + track.slug + '.mp3';
-  drawWave();
-  updateProgress();
   updatePlayback();
+  updateProgress();
 }
-function toggleTrack(index) {
-  if (index === activeTrack) { toggleAudio(); return; }
+
+function getSongApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!songApi) {
+    songApi = new Promise((resolve, reject) => {
+      window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.onerror = () => { songApi = null; script.remove(); reject(new Error('YouTube API unavailable')); };
+      document.head.append(script);
+    });
+  }
+  return songApi;
+}
+
+function placeSongPlayer(button) {
+  const card = button.closest('.landmark-card');
+  if (card) {
+    const row = [...card.parentElement.querySelectorAll('.landmark-card')].filter(item => item.offsetTop === card.offsetTop);
+    row[row.length - 1].after(songDock);
+  } else if (button.closest('.walk')) {
+    document.querySelector('.walk-frame').after(songDock);
+  } else if (button.closest('.eyewear-feature')) {
+    document.querySelector('.eyewear-feature').after(songDock);
+  } else if (button.matches('[data-track]') && matchMedia('(max-width:700px)').matches) {
+    button.after(songDock);
+  } else {
+    document.querySelector('.cover-stage').after(songDock);
+  }
+}
+
+function openSong(button) {
+  closeSong();
+  document.dispatchEvent(new Event('songopen'));
+  const track = tracks[activeTrack];
+  const params = new URLSearchParams({
+    start: track.start, end: track.end, autoplay: 1, playsinline: 1, enablejsapi: 1, rel: 0
+  });
+  if (location.origin !== 'null') params.set('origin', location.origin);
+  const frame = document.createElement('iframe');
+  frame.title = track.name + ' · 가야금사빠 가야금 연주';
+  frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.src = 'https://www.youtube.com/embed/' + songVideoId + '?' + params;
+  songDock.querySelector('#dock-title').textContent = track.name;
+  songDock.querySelector('#song-original').href = 'https://www.youtube.com/watch?v=' + songVideoId + '&t=' + track.start + 's';
+  songOpener = button;
+  placeSongPlayer(button);
+  songDock.hidden = false;
+  songFrame.replaceChildren(frame);
+  const bounds = songFrame.getBoundingClientRect();
+  const visibleHeight = Math.min(innerHeight, bounds.bottom) - Math.max(0, bounds.top);
+  if (visibleHeight < bounds.height / 2) songFrame.scrollIntoView({block:'nearest', behavior:'instant'});
+  setSongState('loading', '가야금사빠 · 가야금 연주');
+  const isCurrent = () => songFrame.contains(frame);
+  const duration = track.end - track.start;
+
+  function updateClock() {
+    if (!isCurrent() || !songReady || songState !== 'playing') return;
+    const time = songPlayer.getCurrentTime();
+    elapsed = Math.max(0, Math.min(duration, time - track.start));
+    if (time >= track.end) {
+      songPlayer.pauseVideo();
+      setSongState('ended', '곡이 끝났어요.');
+    } else {
+      updateProgress();
+    }
+  }
+
+  function onStateChange(event) {
+    if (!isCurrent()) return;
+    switch (event.data) {
+      case 1:
+        setSongState('playing', '가야금사빠 · 가야금 연주');
+        updateClock();
+        break;
+      case 2:
+        if (songState !== 'ended') setSongState('paused', '일시정지');
+        break;
+      case 0:
+        elapsed = duration;
+        setSongState('ended', '곡이 끝났어요.');
+        break;
+    }
+  }
+
+  getSongApi().then(YT => {
+    if (!isCurrent()) return;
+    songPlayer = new YT.Player(frame, {events: {
+      onReady(event) {
+        if (!isCurrent()) return;
+        songReady = true;
+        updateProgress();
+        const state = event.target.getPlayerState();
+        onStateChange({data:state});
+        if ((state === -1 || state === 5) && songState === 'loading') event.target.playVideo();
+        songClock = setInterval(updateClock, 300);
+      },
+      onStateChange,
+      onAutoplayBlocked() {
+        if (isCurrent()) setSongState('paused', '영상의 ▶를 눌러 주세요.');
+      },
+      onError() {
+        if (isCurrent()) setSongState('error', '원본에서 들을 수 있어요.');
+      }
+    }});
+  }).catch(() => {
+    if (isCurrent()) setSongState('native', '영상에서 재생해 주세요.');
+  });
+}
+
+function toggleAudio(button) {
+  if (songReady && songState === 'playing') songPlayer.pauseVideo();
+  else if (songReady && (songState === 'paused' || songState === 'loading')) songPlayer.playVideo();
+  else openSong(button);
+}
+function toggleTrack(index, button) {
   selectTrack(index);
-  playAudio();
+  toggleAudio(button);
 }
-trackButtons.forEach((button, index) => button.addEventListener('click', () => toggleTrack(index)));
-toggle.addEventListener('click', toggleAudio);
+trackButtons.forEach((button, i) => button.addEventListener('click', () => toggleTrack(i, button)));
+toggle.addEventListener('click', () => toggleAudio(toggle));
 seek.addEventListener('input', () => {
-  if (Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(seek.value) / 100;
+  if (!songReady) return;
+  const track = tracks[activeTrack];
+  elapsed = (track.end - track.start) * Number(seek.value) / 100;
+  songPlayer.seekTo(Math.min(track.end - 0.1, track.start + elapsed), true);
+  updateProgress();
 });
-['play','pause','ended','error'].forEach(evt => audio.addEventListener(evt, updatePlayback));
-['loadedmetadata','timeupdate','ended'].forEach(evt => audio.addEventListener(evt, updateProgress));
-drawWave();
+songDock.querySelector('#dock-close').addEventListener('click', () => {
+  closeSong();
+  songOpener?.focus({preventScroll:true});
+});
+songDock.querySelector('#song-original').addEventListener('click', closeSong);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !songDock.hidden) {
+    if (songReady) songPlayer.pauseVideo();
+    else closeSong();
+  }
+});
+window.addEventListener('pagehide', closeSong);
 updateProgress();
 updatePlayback();
 
@@ -194,7 +288,7 @@ function openAt(seconds, play) {
   });
 }
 document.querySelectorAll('[data-film]').forEach(button => button.addEventListener('click', () => {
-  audio.pause();
+  closeSong();
   filmError.textContent = '';
   screenOptions.open = false;
   dialog.showModal();
@@ -293,7 +387,6 @@ landmarkCards.forEach((article, index) => {
   const listen = article.querySelector('.landmark-listen');
   const trackIndex = tracks.findIndex(track => track.slug === listen.dataset.landmarkListen);
   const place = front.querySelector('strong').textContent;
-  const sound = listen.dataset.soundCaption;
   let pinned = false;
 
   function featurePlace() {
@@ -303,9 +396,9 @@ landmarkCards.forEach((article, index) => {
       if (!motionPreference.matches) featuredPhoto.animate([{opacity:.45}, {opacity:1}], {duration:350});
     }
     featuredPlace.querySelector('.soundscape-sight').textContent = '눈앞에는 ' + place + ',';
-    featuredPlace.querySelector('.soundscape-sound').textContent = '귓가에는 ' + sound + '.';
+    featuredPlace.querySelector('.soundscape-sound').textContent = '귓가에는 〈' + tracks[trackIndex].name + '〉.';
     featuredButton.dataset.landmarkListen = listen.dataset.landmarkListen;
-    featuredButton.querySelector('span').textContent = tracks[trackIndex].shortTitle;
+    featuredButton.querySelector('span').textContent = tracks[trackIndex].name;
     featuredButton.setAttribute('aria-label', listen.getAttribute('aria-label'));
     updatePlayback();
   }
@@ -313,7 +406,7 @@ landmarkCards.forEach((article, index) => {
     pinned = true;
     showPhoto(true);
     featurePlace();
-    toggleTrack(trackIndex);
+    toggleTrack(trackIndex, listen);
   });
 
   function showPhoto(show) {
@@ -335,8 +428,8 @@ landmarkCards.forEach((article, index) => {
   });
 });
 featuredButton.addEventListener('click', () => {
-  const listen = document.querySelector('.landmark-listen[data-landmark-listen="' + featuredButton.dataset.landmarkListen + '"]');
-  listen.click();
+  const index = tracks.findIndex(track => track.slug === featuredButton.dataset.landmarkListen);
+  toggleTrack(index, featuredButton);
 });
 
 function setupAmbientVideo(video, button, label) {
@@ -458,11 +551,10 @@ let currentStop = walkStops[0];
 let hudTrack = tracks.findIndex(track => track.slug === currentStop.track);
 
 function updateWalkRecommendation() {
-  const playing = !audio.paused && !audio.ended && !audio.error;
+  const playing = songState === 'playing';
   hudTrack = playing ? activeTrack : tracks.findIndex(track => track.slug === currentStop.track);
   const track = tracks[hudTrack];
-  const retry = hudTrack === activeTrack && soundStatus.textContent !== '';
-  const action = playing ? '일시정지' : retry ? '다시 듣기' : '듣기';
+  const action = playing ? '일시정지' : '듣기';
   if (walkContext.textContent !== currentStop.question) {
     walkContext.textContent = currentStop.question;
     walkDescription.textContent = currentStop.description;
@@ -473,10 +565,10 @@ function updateWalkRecommendation() {
     }
   }
   walkTrackLabel.textContent = playing ? '재생 중' : '추천곡';
-  walkRecord.textContent = track.shortTitle;
+  walkRecord.textContent = track.name;
   listenText.textContent = action;
   listenIcon.setAttribute('href', playing ? '#pause' : '#play');
-  walkListen.setAttribute('aria-label', track.record + ' ' + action);
+  walkListen.setAttribute('aria-label', track.name + ' ' + action);
   walkHud.classList.toggle('is-playing', playing);
 }
 function updateLocation() {
@@ -491,9 +583,9 @@ function updateLocation() {
   locationEnglish.textContent = stop.en;
   updateWalkRecommendation();
 }
-walkListen.addEventListener('click', () => toggleTrack(hudTrack));
+walkListen.addEventListener('click', () => toggleTrack(hudTrack, walkListen));
 walkHud.querySelector('.hud-library').addEventListener('click', () => selectTrack(hudTrack));
-for (const event of ['play','pause','ended','error']) audio.addEventListener(event, updateWalkRecommendation);
+document.addEventListener('songstatechange', updateWalkRecommendation);
 walkVideo.addEventListener('timeupdate', updateLocation);
 walkVideo.addEventListener('seeked', updateLocation);
 updateWalkRecommendation();
@@ -567,7 +659,7 @@ function syncBackgroundMusic() {
     backgroundMusic.pause();
     return;
   }
-  const trackPlaying = !audio.paused && !audio.ended && !audio.error;
+  const trackPlaying = songState === 'playing';
   backgroundMusic.volume = trackPlaying ? backingMusicVolume : normalMusicVolume;
   if (!backgroundMusic.paused || pendingMusicPlay) return;
   pendingMusicPlay = true;
@@ -592,9 +684,8 @@ musicToggle.addEventListener('click', () => {
 document.addEventListener('click', event => {
   if (event.isTrusted && backgroundMusic.paused && !musicToggle.contains(event.target)) syncBackgroundMusic();
 });
-for (const player of [audio, creatorPlayer]) {
-  for (const event of ['play','pause','ended','error']) player.addEventListener(event, syncBackgroundMusic);
-}
+document.addEventListener('songstatechange', syncBackgroundMusic);
+for (const event of ['play','pause','ended','error']) creatorPlayer.addEventListener(event, syncBackgroundMusic);
 new MutationObserver(syncBackgroundMusic).observe(dialog, {attributes:true, attributeFilter:['open']});
 document.addEventListener('visibilitychange', syncBackgroundMusic);
 window.addEventListener('pageshow', syncBackgroundMusic);

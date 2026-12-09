@@ -177,7 +177,7 @@
     activeCard = button.closest('.creator-card');
     returnFocus = button;
     for (const card of visibleCards) preview(card, false);
-    document.querySelector('#sound-player').pause();
+    closeSong();
     document.querySelector('#background-music').pause();
     player.src = 'media/creators/' + activeCard.dataset.clip + '.mp4';
     player.setAttribute('aria-label', button.getAttribute('aria-label'));
@@ -190,7 +190,7 @@
   closeButton.addEventListener('click', () => stopFullVideo(true));
   viewer.addEventListener('keydown', event => { if (event.key === 'Escape') stopFullVideo(true); });
   player.addEventListener('ended', () => stopFullVideo(true));
-  document.querySelector('#sound-player').addEventListener('play', () => stopFullVideo());
+  document.addEventListener('songopen', () => stopFullVideo());
   document.querySelector('[data-film]').addEventListener('click', () => stopFullVideo());
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopFullVideo();

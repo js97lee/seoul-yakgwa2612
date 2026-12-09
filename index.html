@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#291c16">
   <title>서울약과 — 서울을 한번 둘러보세요!</title>
-  <meta name="description" content="서울 산책 영상과 꽃약과 패키지에 담긴 서울 5대 명소, 다섯 가지 국악 연주를 만나보세요.">
+  <meta name="description" content="서울 산책 영상과 꽃약과 패키지에 담긴 서울 5대 명소, 다섯 곡의 가야금 연주를 만나보세요.">
   <link rel="license" href="media/CREDITS.txt">
   <link rel="icon" href="media/flower.svg" type="image/svg+xml">
   <link rel="preload" href="media/walk-poster.webp" as="image" fetchpriority="high">
   <link rel="preload" href="media/busan-dandi-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/nanum-square-neo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=0fff26b36c05">
-  <script defer src="app.js?v=084e4c85d9ba"></script>
-  <script defer src="creator-reel.js?v=69f1fb15f049"></script>
+  <link rel="stylesheet" href="style.css?v=22a4262af811">
+  <script defer src="app.js?v=2ba8afc7132e"></script>
+  <script defer src="creator-reel.js?v=a4920bfe7317"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -82,9 +82,9 @@
           <div class="hud-panel">
             <p class="hud-context">한국의 궁궐 풍경은 어때요?</p>
             <p class="hud-description">경복궁 연못에 경회루의 처마가 비쳐요.</p>
-            <p class="hud-track"><span class="hud-track-label">추천곡</span> <span id="walk-record">징 · 풍류</span></p>
+            <p class="hud-track"><span class="hud-track-label">추천곡</span> <span id="walk-record">Star</span></p>
             <div class="hud-actions">
-              <button id="walk-listen" type="button" aria-label="징바라 〈풍류〉 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>듣기</span></button>
+              <button id="walk-listen" type="button" aria-label="Star 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>듣기</span></button>
               <a href="#sounds" class="hud-library">다섯 곡 보기</a>
             </div>
           </div>
@@ -94,7 +94,7 @@
     <section id="film" class="film" aria-labelledby="film-title">
       <div class="wrap strip">
         <div class="collection-head"><div class="strip-head"><img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
-        <p class="eyebrow">SEOUL LANDMARK COLLECTION</p><h2 id="film-title" data-reveal>서울 5대 명소와 함께</h2></div><p>패키지를 고르면 서울의 풍경이 열려요.<br>그곳에 어울리는 국악도 함께 들어보세요.</p></div>
+        <p class="eyebrow">SEOUL LANDMARK COLLECTION</p><h2 id="film-title" data-reveal>서울 5대 명소와 함께</h2></div><p>패키지를 고르면 서울의 풍경이 열려요.<br>그곳에 어울리는 가야금 연주도 함께 들어보세요.</p></div>
         <div class="eyewear-feature">
           <figure class="eyewear-portrait">
             <img src="media/eyewear-look.webp" alt="검은 GGS002 01 아이웨어를 착용한 모델" width="800" height="800" loading="lazy">
@@ -104,8 +104,8 @@
             <img class="soundscape-photo" src="media/landmarks/gwanghwamun.webp" alt="" width="800" height="900" loading="lazy">
             <div class="soundscape-copy">
               <p class="eyebrow" lang="en">SEOUL SOUND WALK</p>
-              <h3><span class="soundscape-sight">눈앞에는 광화문,</span><span class="soundscape-sound">귓가에는 징의 여운.</span></h3>
-              <button class="soundscape-play" type="button" data-landmark-listen="gate" aria-label="광화문 추천곡 징 · 풍류 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>징 · 풍류</span></button>
+              <h3><span class="soundscape-sight">눈앞에는 광화문,</span><span class="soundscape-sound">귓가에는 〈Star〉.</span></h3>
+              <button class="soundscape-play" type="button" data-landmark-listen="gate" aria-label="광화문 추천곡 Star 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>Star</span></button>
             </div>
           </div>
         </div>
@@ -124,7 +124,7 @@
                 </span>
               </span>
             </button>
-            <button class="landmark-listen" type="button" data-landmark-listen="gate" data-sound-caption="징의 여운" aria-label="광화문 추천곡 징 · 풍류 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>징 · 풍류</span></button>
+            <button class="landmark-listen" type="button" data-landmark-listen="gate" aria-label="광화문 추천곡 Star 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>Star</span></button>
           </article>
           <article class="landmark-card" style="--tint:#e8f1ec">
             <button type="button" class="landmark-flip" data-landmark="namsan-trail" aria-label="남산 하늘숲길 실제 사진" aria-pressed="false">
@@ -140,7 +140,7 @@
                 </span>
               </span>
             </button>
-            <button class="landmark-listen" type="button" data-landmark-listen="namsan" data-sound-caption="가야금 한 줄" aria-label="남산 하늘숲길 추천곡 가야금 · 아리랑 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>가야금 · 아리랑</span></button>
+            <button class="landmark-listen" type="button" data-landmark-listen="namsan" aria-label="남산 하늘숲길 추천곡 한 페이지가 될 수 있게 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>한 페이지가 될 수 있게</span></button>
           </article>
           <article class="landmark-card" style="--tint:#eee8f4">
             <button type="button" class="landmark-flip" data-landmark="ddp" aria-label="동대문디자인플라자 실제 사진" aria-pressed="false">
@@ -156,7 +156,7 @@
                 </span>
               </span>
             </button>
-            <button class="landmark-listen" type="button" data-landmark-listen="market" data-sound-caption="장구의 장단" aria-label="동대문디자인플라자 추천곡 장구 · 굿거리 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>장구 · 굿거리</span></button>
+            <button class="landmark-listen" type="button" data-landmark-listen="market" aria-label="동대문디자인플라자 추천곡 내 이름 맑음 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>내 이름 맑음</span></button>
           </article>
           <article class="landmark-card" style="--tint:#f7ebdb">
             <button type="button" class="landmark-flip" data-landmark="bukchon" aria-label="북촌한옥마을 실제 사진" aria-pressed="false">
@@ -172,7 +172,7 @@
                 </span>
               </span>
             </button>
-            <button class="landmark-listen" type="button" data-landmark-listen="bukchon" data-sound-caption="대금의 숨결" aria-label="북촌한옥마을 추천곡 대금 · 세령산 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>대금 · 세령산</span></button>
+            <button class="landmark-listen" type="button" data-landmark-listen="bukchon" aria-label="북촌한옥마을 추천곡 Happy 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>Happy</span></button>
           </article>
           <article class="landmark-card" style="--tint:#e3f0f6">
             <button type="button" class="landmark-flip" data-landmark="seouldal" aria-label="여의도 서울달 실제 사진" aria-pressed="false">
@@ -188,7 +188,7 @@
                 </span>
               </span>
             </button>
-            <button class="landmark-listen" type="button" data-landmark-listen="seouldal" data-sound-caption="해금의 가락" aria-label="여의도 서울달 추천곡 해금 · 한강수타령 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>해금 · 한강수타령</span></button>
+            <button class="landmark-listen" type="button" data-landmark-listen="seouldal" aria-label="여의도 서울달 추천곡 옥탑방 듣기"><svg aria-hidden="true"><use href="#play"/></svg><span>옥탑방</span></button>
           </article>
         </div>
       </div>
@@ -294,25 +294,25 @@
       <div class="wrap">
         <img class="title-palace" src="media/ingredients/palace.webp" alt="" width="42" height="16">
         <p class="eyebrow dark-label">XR LISTENING ROOM</p>
-        <div class="section-heading"><h2 id="sound-title" data-reveal>서울을 듣는 다섯 장면</h2><p>XR 글래스로 풍경을 보며 한국의 소리를 듣는 체험을 제안합니다.<br class="wide"> 마음에 드는 장면을 골라 연주를 들어보세요.</p></div>
+        <div class="section-heading"><h2 id="sound-title" data-reveal>서울을 듣는 다섯 장면</h2><p>서울의 풍경에 가야금으로 연주한 다섯 곡을 담았어요.<br class="wide"> 마음에 드는 장면을 골라 들어보세요.</p></div>
         <div class="sound-layout">
           <div class="sound-stage" data-cover="namsan">
             <div class="sound-cover cover-stage">
               <img id="sound-image" src="media/sound-covers/yakgwa.webp" alt="가운데 놓인 꽃무늬 약과" width="640" height="660" loading="lazy">
             </div>
-            <div class="stage-caption"><span class="eyebrow" id="scene-en">NAMSAN</span><h3 id="scene-title">남산, 가야금 한 줄</h3>
-              <div class="media-bar"><button id="audio-toggle" class="round-toggle" type="button" aria-label="남산, 가야금 한 줄 재생"><svg aria-hidden="true"><use href="#play"/></svg></button><div class="meter"><div class="waveform" aria-hidden="true"></div><input type="range" min="0" max="100" step=".1" value="0" id="seek" aria-label="소리 재생 위치"></div><span class="time" id="timer">0:00</span></div>
+            <div class="stage-caption"><span class="eyebrow" id="scene-en">NAMSAN</span><h3 id="scene-title">한 페이지가 될 수 있게</h3>
+              <div class="media-bar"><button id="audio-toggle" class="round-toggle" type="button" aria-label="한 페이지가 될 수 있게 재생"><svg aria-hidden="true"><use href="#play"/></svg></button><div class="meter"><input type="range" min="0" max="100" step=".1" value="0" disabled id="seek" aria-label="소리 재생 위치"></div><span class="time" id="timer">0:00 / 3:50</span></div>
             </div>
           </div>
           <div class="track-column"><div class="track-list" aria-label="장면별 사운드 선택">
-            <button type="button" class="track selected" data-track="0" aria-pressed="true"><span class="sound-cover track-art" data-cover="namsan" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>남산 케이블카</strong><span>가야금 〈아리랑 01〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
-            <button type="button" class="track" data-track="1" aria-pressed="false"><span class="sound-cover track-art" data-cover="market" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>겨울 장터</strong><span>사물장구 〈굿거리 - 유형 1〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
-            <button type="button" class="track" data-track="2" aria-pressed="false"><span class="sound-cover track-art" data-cover="gate" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>광화문의 밤</strong><span>징바라 〈풍류〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
-            <button type="button" class="track" data-track="3" aria-pressed="false"><span class="sound-cover track-art" data-cover="bukchon" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>북촌한옥마을</strong><span>대금 〈세령산 010〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
-            <button type="button" class="track" data-track="4" aria-pressed="false"><span class="sound-cover track-art" data-cover="seouldal" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>여의도 서울달</strong><span>해금 〈한강수타령 001〉</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track selected" data-track="0" data-slug="namsan" data-location-en="NAMSAN" data-start="399" data-end="629" aria-pressed="true"><span class="sound-cover track-art" data-cover="namsan" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>남산 케이블카</strong><span>한 페이지가 될 수 있게</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track" data-track="1" data-slug="market" data-location-en="WINTER MARKET" data-start="199" data-end="399" aria-pressed="false"><span class="sound-cover track-art" data-cover="market" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>겨울 장터</strong><span>내 이름 맑음</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track" data-track="2" data-slug="gate" data-location-en="GWANGHWAMUN" data-start="629" data-end="847" aria-pressed="false"><span class="sound-cover track-art" data-cover="gate" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>광화문의 밤</strong><span>Star</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track" data-track="3" data-slug="bukchon" data-location-en="BUKCHON" data-start="1001" data-end="1193" aria-pressed="false"><span class="sound-cover track-art" data-cover="bukchon" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>북촌한옥마을</strong><span>Happy</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
+            <button type="button" class="track" data-track="4" data-slug="seouldal" data-location-en="SEOULDAL" data-start="2156" data-end="2398" aria-pressed="false"><span class="sound-cover track-art" data-cover="seouldal" aria-hidden="true"><img src="media/sound-covers/yakgwa.webp" alt="" width="640" height="660" loading="lazy"></span><span class="track-copy"><strong>여의도 서울달</strong><span>옥탑방</span></span><svg aria-hidden="true"><use href="#earphones"/></svg></button>
           </div></div>
         </div>
-        <audio id="sound-player" preload="metadata" src="media/namsan.mp3"></audio><p role="status" class="status" id="sound-status"></p>
+        <p class="sound-credit">가야금 편곡·연주 · <a href="https://www.youtube.com/watch?v=dCHg-miRk34" target="_blank" rel="noopener">가야금사빠 | Luv GAYAGEUM</a></p>
       </div>
     </section>
     <section class="closing-film" id="closing-film" aria-labelledby="closing-title">
@@ -339,6 +339,11 @@
     </svg>
     <span>배경음악</span>
   </button>
+  <aside class="song-dock" id="song-dock" aria-label="장면별 음악 플레이어" hidden>
+    <div class="song-dock-head"><strong id="dock-title"></strong><button type="button" id="dock-close" aria-label="음악 플레이어 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="song-frame"></div>
+    <div class="song-dock-foot"><span id="song-message" role="status"></span><a id="song-original" target="_blank" rel="noopener">YouTube에서 듣기 ↗</a></div>
+  </aside>
   <footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-ko">서울약과</span><span class="brand-en" lang="en">SEOUL YAKGWA</span></a><div class="brand-partners" role="group" aria-label="프로모션 협업 제안">
       <img class="seoul-partner" src="media/seoul-my-soul.png" alt="서울마이소울" width="300" height="49">
       <span aria-hidden="true">×</span>
