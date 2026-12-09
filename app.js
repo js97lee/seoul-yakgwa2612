@@ -103,22 +103,6 @@ function getSongApi() {
   return songApi;
 }
 
-function placeSongPlayer(button) {
-  const card = button.closest('.landmark-card');
-  if (card) {
-    const row = [...card.parentElement.querySelectorAll('.landmark-card')].filter(item => item.offsetTop === card.offsetTop);
-    row[row.length - 1].after(songDock);
-  } else if (button.closest('.walk')) {
-    document.querySelector('.walk-frame').after(songDock);
-  } else if (button.closest('.eyewear-feature')) {
-    document.querySelector('.eyewear-feature').after(songDock);
-  } else if (button.matches('[data-track]') && matchMedia('(max-width:700px)').matches) {
-    button.after(songDock);
-  } else {
-    document.querySelector('.cover-stage').after(songDock);
-  }
-}
-
 function openSong(button) {
   closeSong();
   document.dispatchEvent(new Event('songopen'));
@@ -136,12 +120,8 @@ function openSong(button) {
   songDock.querySelector('#dock-title').textContent = track.name;
   songDock.querySelector('#song-original').href = 'https://www.youtube.com/watch?v=' + songVideoId + '&t=' + track.start + 's';
   songOpener = button;
-  placeSongPlayer(button);
   songDock.hidden = false;
   songFrame.replaceChildren(frame);
-  const bounds = songFrame.getBoundingClientRect();
-  const visibleHeight = Math.min(innerHeight, bounds.bottom) - Math.max(0, bounds.top);
-  if (visibleHeight < bounds.height / 2) songFrame.scrollIntoView({block:'nearest', behavior:'instant'});
   setSongState('loading', '가야금사빠 · 가야금 연주');
   const isCurrent = () => songFrame.contains(frame);
   const duration = track.end - track.start;
