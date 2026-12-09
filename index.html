@@ -11,9 +11,9 @@
   <link rel="preload" href="media/walk-poster.webp" as="image" fetchpriority="high">
   <link rel="preload" href="media/busan-dandi-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/nanum-square-neo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=dbe43fecdbf3">
+  <link rel="stylesheet" href="style.css?v=82d8c51a3e17">
   <script defer src="app.js?v=0c07290519bf"></script>
-  <script defer src="seoul-views.js?v=c777910d56a7"></script>
+  <script defer src="seoul-views.js?v=3d0aa22f3f80"></script>
   <script defer src="creator-reel.js?v=a4920bfe7317"></script>
 </head>
 <body>
@@ -33,7 +33,7 @@
   <svg class="walk-mask-def" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <clipPath id="walk-goggles" clipPathUnits="objectBoundingBox">
-        <path d="M .50 .056
+        <path id="walk-goggle-outline" d="M .50 .056
           C .34 .056 .18 .004 .087 .051 C .028 .081 .004 .176 .008 .345
           C .010 .487 .019 .650 .043 .765 C .065 .873 .111 .942 .183 .960
           C .273 .983 .357 .964 .415 .886 C .455 .832 .469 .704 .500 .704
@@ -41,6 +41,14 @@
           C .889 .942 .935 .873 .957 .765 C .981 .650 .990 .487 .992 .345
           C .996 .176 .972 .081 .913 .051 C .820 .004 .660 .056 .500 .056 Z"/>
       </clipPath>
+      <filter id="views-rim-blur" filterUnits="userSpaceOnUse" x="-.06" y="-.09" width="1.12" height="1.18">
+        <feGaussianBlur stdDeviation=".006 .012"/>
+      </filter>
+      <mask id="views-goggle-feather" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" style="mask-type:alpha">
+        <g filter="url(#views-rim-blur)">
+          <use href="#walk-goggle-outline" transform="translate(.015 .024) scale(.97 .952)" fill="white"/>
+        </g>
+      </mask>
     </defs>
   </svg>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -255,7 +263,7 @@
         <div class="views-layout">
           <div class="place-stage">
             <div class="walk-optics">
-              <div class="walk-screen place-viewport" id="place-viewport" role="group" aria-label="광화문 풍경" aria-describedby="view-hint">
+              <div class="walk-screen place-viewport" id="place-viewport" role="group" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight" aria-label="광화문 풍경" aria-describedby="view-hint">
                 <img class="place-poster" src="media/landmarks/gwanghwamun.webp" alt="눈 쌓인 해치 석상과 조명을 받은 광화문" loading="lazy" width="1080" height="810">
                 <canvas aria-hidden="true"></canvas>
               </div>

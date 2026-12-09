@@ -437,33 +437,39 @@ footer .brand { color:inherit; }
 @media (prefers-reduced-motion:no-preference) {
   .value-card { transform:translateY(var(--card-rise,0px)); opacity:var(--card-opacity,1); }
 }
-.seoul-views { padding:clamp(58px,6.8vw,108px) 0; background:#f4ecdf; color:#312017; }
+.seoul-views { padding:clamp(58px,6.8vw,108px) 0; color:#fff5e6; background:#17120f;
+  background-image:radial-gradient(ellipse at 50% 42%,#3f2e23 0%,#241b16 48%,#14110f 85%); }
+.seoul-views .title-palace { filter:brightness(0) invert(.9); }
 .views-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:clamp(20px,2.4vw,36px); }
-.views-heading .eyebrow { color:#78583d; letter-spacing:.2em; }
+.views-heading .eyebrow { color:#dfbd90; letter-spacing:.2em; }
 .views-heading h2 { margin:10px 0 0; font:700 clamp(2.05rem,3.7vw,4.1rem)/1.14 BusanDandi,serif; letter-spacing:-.05em; }
-.view-hint { margin:0 0 4px; max-width:23em; font-size:clamp(.86rem,1.1vw,1.05rem); line-height:1.6; color:#614d3b; }
+.view-hint { margin:0 0 4px; max-width:23em; font-size:clamp(.86rem,1.1vw,1.05rem); line-height:1.6; color:#e2d1bd; }
 .views-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(16px,2vw,30px); }
 .place-stage { min-width:0; }
 .place-poster,.place-viewport canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
 .place-poster { object-fit:cover; }
 .place-viewport canvas { visibility:hidden; }
 .place-stage.is-spatial canvas { visibility:visible; }
-.place-stage.is-spatial .place-viewport { cursor:grab; touch-action:pan-y; }
-.place-stage.is-spatial .place-viewport:active { cursor:grabbing; }
-.place-stage .walk-optics:has(.place-viewport:focus-visible) { background:#ab6618; }
+.place-stage .walk-optics {
+  background:#241b16;
+  -webkit-mask:url(#views-goggle-feather);
+  mask:url(#views-goggle-feather);
+}
+.place-stage.is-spatial .place-viewport { touch-action:manipulation; }
+.place-stage:has(.place-viewport:focus-visible) .view-caption h3 { text-decoration:underline; text-underline-offset:.2em; }
 .view-details { display:flex; justify-content:space-between; align-items:center; gap:12px 22px; margin-top:clamp(8px,1.15vw,18px); }
 .view-caption h3 { margin:0; font:700 clamp(1.45rem,2.15vw,2.45rem)/1.15 BusanDandi,serif; letter-spacing:-.04em; }
-.view-caption p { margin:.3em 0 0; line-height:1.55; font-size:clamp(.86rem,1.12vw,1.05rem); color:#604b3a; }
-.view-tools { flex:none; display:flex; align-items:center; padding:0 4px; border:1px solid #c9b8a2; border-radius:28px; background:#fff9ef; color:#423022; }
+.view-caption p { margin:.3em 0 0; line-height:1.55; font-size:clamp(.86rem,1.12vw,1.05rem); color:#e2d1bd; }
+.view-tools { flex:none; display:flex; align-items:center; padding:0 4px; border:1px solid #826952; border-radius:28px; background:#34281f; color:#fff3de; }
 .view-tools[hidden] { display:none; }
 .view-tools button { background:transparent; color:inherit; min-width:42px; min-height:44px; padding:0 6px; font-size:1.3rem; }
 .view-tools button:disabled { opacity:.45; cursor:default; }
 .view-tools .view-reset { padding-inline:10px; font-size:.75rem; }
 
 .view-places { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(7px,1.1vw,16px); }
-.view-place { position:relative; min-width:0; display:flex; flex-direction:column; align-items:stretch; text-align:left; border:1px solid #d9c9b6; border-radius:14px; overflow:hidden; background:#fffaf2; color:#493424; padding:0; transition:background .2s,color .2s; }
-.view-place[aria-pressed="true"] { background:#432c1f; color:#fff8ec; border-color:#432c1f; }
-.view-place:hover:not([aria-pressed="true"]) { background:#ede0cd; }
+.view-place { position:relative; min-width:0; display:flex; flex-direction:column; align-items:stretch; text-align:left; border:1px solid #615042; border-radius:14px; overflow:hidden; background:#2c231d; color:#f3e6d5; padding:0; transition:background .2s,color .2s; }
+.view-place[aria-pressed="true"] { background:#473426; color:#fff8ec; border-color:#e2bc88; }
+.view-place:hover:not([aria-pressed="true"]) { background:#3b2e24; }
 .view-place img { display:block; width:100%; height:auto; aspect-ratio:2.35; object-fit:cover; }
 .view-place img + span { display:block; padding:clamp(8px,1vw,14px); }
 .view-place strong,.view-place small { display:block; }

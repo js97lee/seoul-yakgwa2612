@@ -85,6 +85,11 @@ export function createViewer(canvas, motion) {
     renderer.setSize(width, height, false);
     redraw();
   }
+  function aim(x, y) {
+    target.x = MathUtils.clamp(x, -1, 1);
+    target.y = MathUtils.clamp(y, -1, 1);
+    redraw();
+  }
   function removeMesh() {
     if (!mesh) return;
     scene.remove(mesh);
@@ -113,11 +118,8 @@ export function createViewer(canvas, motion) {
       render(performance.now());
       return true;
     },
-    move(dx, dy) {
-      target.x = MathUtils.clamp(target.x + dx, -1, 1);
-      target.y = MathUtils.clamp(target.y + dy, -1, 1);
-      redraw();
-    },
+    aim,
+    move(dx, dy) { aim(target.x + dx, target.y + dy); },
     zoom(level) { target.zoom = level; redraw(); },
     reset() { Object.assign(target, {x:0, y:0, zoom:0}); redraw(); },
     setVisible(value) {

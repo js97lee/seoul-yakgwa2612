@@ -44,14 +44,29 @@
   const controls = stage.querySelector('.view-tools');
   const zoomButtons = [...controls.querySelectorAll('[data-zoom]')];
   const staticHint = hint.textContent;
+  const hoverDevice = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   let selection = buttons[0], viewer, loading, viewVisible = false;
-  let version = 0, zoom = 0, drag = null, unavailable = false;
+  let version = 0, zoom = 0, hoverPoint = null, unavailable = false;
+
+  function updateHint() {
+    if (!stage.classList.contains('is-spatial')) hint.textContent = staticHint;
+    else if (motion.matches || !hoverDevice.matches) hint.textContent = '고글 속 보고 싶은 곳을 눌러보세요.';
+    else hint.textContent = '고글 위에서 마우스를 움직여 풍경을 둘러보세요.';
+  }
+
+  function aimAtPoint(clientX, clientY) {
+    const bounds = viewport.getBoundingClientRect();
+    const x = (clientX - bounds.left) / bounds.width;
+    const y = (clientY - bounds.top) / bounds.height;
+    viewer.aim(x * 2 - 1, 1 - y * 2);
+  }
 
   function spatialMode(ready) {
     stage.classList.toggle('is-spatial',ready);
     controls.hidden = !ready;
     viewport.tabIndex = ready ? 0 : -1;
-    hint.textContent = ready ? '드래그하거나 방향키로 시선을 옮겨보세요.' : staticHint;
+    updateHint();
+    if (ready && hoverPoint && !motion.matches) aimAtPoint(hoverPoint.x, hoverPoint.y);
   }
   function setZoom(level) {
     zoom = Math.max(0, Math.min(3, level));
@@ -95,7 +110,7 @@
     }
     loading = true;
     try {
-      const {createViewer} = await import('./landscape-view.js?v=dab660a76911');
+      const {createViewer} = await import('./landscape-view.js?v=5b3c94635a63');
       viewer = createViewer(canvas,motion);
       viewer.setVisible(viewVisible);
       await showSelection();
@@ -129,18 +144,26 @@
     unavailable = false;
     if (viewVisible) prepare();
   });
-  viewport.addEventListener('pointerdown', e => {
-    if (!stage.classList.contains('is-spatial') || !e.isPrimary || e.button !== 0) return;
-    drag = {id:e.pointerId,x:e.clientX,y:e.clientY};
-    viewport.setPointerCapture(e.pointerId);
+  function followPointer(e) {
+    if (!e.isPrimary || e.pointerType === 'touch' || e.buttons || motion.matches) return;
+    hoverPoint = {x:e.clientX, y:e.clientY};
+    if (stage.classList.contains('is-spatial')) aimAtPoint(e.clientX, e.clientY);
+  }
+  function leaveView() {
+    if (hoverPoint) viewer?.aim(0, 0);
+    hoverPoint = null;
+  }
+  viewport.addEventListener('pointerenter', followPointer);
+  viewport.addEventListener('pointermove', followPointer);
+  viewport.addEventListener('pointerleave', leaveView);
+  viewport.addEventListener('pointerup', e => {
+    if (e.isPrimary && stage.classList.contains('is-spatial') &&
+        (e.pointerType !== 'mouse' || motion.matches || !hoverDevice.matches)) {
+      aimAtPoint(e.clientX, e.clientY);
+    }
   });
-  viewport.addEventListener('pointermove', e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    viewer?.move((drag.x - e.clientX) / viewport.clientWidth * 4, (e.clientY - drag.y) / viewport.clientHeight * 3);
-    drag.x = e.clientX;
-    drag.y = e.clientY;
-  });
-  viewport.addEventListener('lostpointercapture', () => { drag = null; });
+  hoverDevice.addEventListener('change', updateHint);
+  motion.addEventListener('change', () => { leaveView(); updateHint(); });
   viewport.addEventListener('keydown', e => {
     const direction = {ArrowLeft:[-.28,0], ArrowRight:[.28,0], ArrowDown:[0,-.28], ArrowUp:[0,.28]}[e.key];
     if (direction && viewer) {
